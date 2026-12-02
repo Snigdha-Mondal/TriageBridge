@@ -2,16 +2,14 @@ import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { ZodError } from "zod";
 import { extractWithGemini } from "@/lib/gemini";
-import { buildInitialTriagePacket } from "@/lib/triagePacket";
-import {
-  MAX_PAYLOAD_BYTES,
-  TriageRequestSchema,
-} from "@/lib/schemas";
+import { runSafetyGate } from "@/lib/safetyGate";
+import { MAX_PAYLOAD_BYTES, TriageRequestSchema } from "@/lib/schemas";
 
 function logAnonymizedRequest(
   requestId: string,
   status: number,
-  latencyMs: number
+  latencyMs: number,
+  fallbackUsed?: boolean
 ) {
   console.info(
     JSON.stringify({
@@ -19,6 +17,9 @@ function logAnonymizedRequest(
       request_id: requestId,
       status,
       latency_ms: latencyMs,
+      ...(typeof fallbackUsed === "boolean"
+        ? { fallback_used: fallbackUsed }
+        : {}),
     })
   );
 }
@@ -80,9 +81,14 @@ export async function POST(request: Request) {
     }
 
     const extraction = await extractWithGemini(parsedRequest.data);
-    const packet = buildInitialTriagePacket(extraction);
+    const { packet, fallbackUsed } = await runSafetyGate(extraction);
 
-    logAnonymizedRequest(requestId, 200, Date.now() - startedAt);
+    logAnonymizedRequest(
+      requestId,
+      200,
+      Date.now() - startedAt,
+      fallbackUsed
+    );
     return NextResponse.json(packet, { status: 200 });
   } catch (error) {
     if (error instanceof ZodError) {

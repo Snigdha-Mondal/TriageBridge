@@ -14,25 +14,25 @@
 ---
 
 ## Phase 1: Core Multimodal Extraction (`0–6h`)
-**Exit Goal:** `POST /api/triage` accepts images + audio + notes, calls `gemini-2.5-flash` with strict `responseSchema`, validates via Zod, and returns a valid `TriagePacket` JSON in `< 6s` with `GET /api/health` returning `200 OK`.
+**Exit Goal:** `POST /api/triage` accepts images + audio + notes, calls `gemini-3.5-flash-lite` with strict `responseSchema`, validates via Zod, and returns a valid `TriagePacket` JSON in `< 6s` with `GET /api/health` returning `200 OK`.
 
 - [x] `P1-1` 🔒 **Dependency & Scaffold Approval:** Approve exact npm packages (`next`, `react`, `typescript`, `tailwindcss`, `@google/genai`, `zod`, `qrcode`, `vitest`) and scaffold Next.js 15 App Router project + `.gitignore` + `.env.example`
 - [x] `P1-2` Implement `src/lib/schemas.ts` (Zod schemas & TypeScript types for `TriageRequest`, `GeminiExtraction`, `TriagePacket`, and bounds: `<= 15MB`, `<= 6` images, `<= 60s` audio)
 - [x] `P1-3` Implement `src/lib/gemini.ts` (`@google/genai` client, `gemini-2.5-flash`, production system prompt with untrusted-input isolation, strict `responseSchema`)
 - [x] `P1-4` Implement `src/app/api/health/route.ts` and `src/app/api/triage/route.ts` (input MIME/size guardrails, Gemini call, Zod parse, anonymized latency-only logging)
-- [~] `P1-5` Verify Phase 1 end-to-end with sample non-PHI payload & unit tests for Zod validation / guardrail rejections *(Unit tests, mocked multimodal 200 route test, `typecheck`, `next build`, and live `/api/health` + `/api/triage` 503 probe passed; live Gemini API call deferred until `GEMINI_API_KEY` is added to `.env.local`)*
-- [ ] `P1-6` 🔒 **Phase 1 Exit Sign-Off:** Demonstrate Phase 1 exit goal and get Product Owner approval to begin Phase 2
+- [x] `P1-5` Verify Phase 1 end-to-end with sample non-PHI payload & unit tests for Zod validation / guardrail rejections
+- [x] `P1-6` 🔒 **Phase 1 Exit Sign-Off:** Demonstrate Phase 1 exit goal and get Product Owner approval to begin Phase 2
 
 ---
 
 ## Phase 2: Deterministic Safety Gate & NIH RxNav (`6–12h`)
 **Exit Goal:** Extracted medications are normalized via NIH RxNav (`3000ms` timeout) with automatic fallback to `data/interactions_fallback.json`; `safetyGate.ts` deterministically enforces confidence downgrades, allergy cross-checks, and sign-off locks; all unit tests pass.
 
-- [ ] `P2-1` Author `data/interactions_fallback.json` (curated top 50 high-risk ER drug-drug pairs + drug-class allergy mappings such as Penicillin -> Amoxicillin/Ampicillin)
-- [ ] `P2-2` Implement `src/lib/rxnav.ts` (NIH RxNav RxCUI lookup + interaction endpoint with `3000ms` `AbortController` timeout and deterministic fallback)
-- [ ] `P2-3` Implement `src/lib/safetyGate.ts` (effective confidence formula, `< 0.75` -> `NEEDS_CONFIRM`, conflict enforcement, allergy cross-check, urgency escalation, `requires_signoff` flag)
-- [ ] `P2-4` Wire `rxnav.ts` + `safetyGate.ts` into `src/app/api/triage/route.ts`
-- [ ] `P2-5` Write and run Phase 2 unit tests (`safetyGate.test.ts`, `rxnavFallback.test.ts`, prompt-injection & malformed media guardrails)
+- [x] `P2-1` Author `data/interactions_fallback.json` (curated top 50 high-risk ER drug-drug pairs + drug-class allergy mappings such as Penicillin -> Amoxicillin/Ampicillin)
+- [x] `P2-2` Implement `src/lib/rxnav.ts` (NIH RxNav RxCUI lookup + interaction endpoint with `3000ms` `AbortController` timeout and deterministic fallback)
+- [x] `P2-3` Implement `src/lib/safetyGate.ts` (effective confidence formula, `< 0.75` -> `NEEDS_CONFIRM`, conflict enforcement, allergy cross-check, urgency escalation, `requires_signoff` flag)
+- [x] `P2-4` Wire `rxnav.ts` + `safetyGate.ts` into `src/app/api/triage/route.ts`
+- [x] `P2-5` Write and run Phase 2 unit tests (`safetyGate.test.ts`, `rxnavFallback.test.ts`, prompt-injection & malformed media guardrails)
 - [ ] `P2-6` 🔒 **Phase 2 Exit Sign-Off:** Demonstrate deterministic fallback + safety-gate test results and get approval for Phase 3
 
 ---

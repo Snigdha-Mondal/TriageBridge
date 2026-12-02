@@ -1,0 +1,497 @@
+{
+  "version": "1.0.0",
+  "source": "TriageBridge Curated Top 50 Emergency Drug Interactions & Allergy Classes",
+  "known_rxcuis": {
+    "warfarin": "11289",
+    "ibuprofen": "5640",
+    "aspirin": "1191",
+    "naproxen": "7258",
+    "ketorolac": "6130",
+    "amiodarone": "703",
+    "fluconazole": "4450",
+    "sulfamethoxazole": "10180",
+    "nitroglycerin": "7456",
+    "sildenafil": "136411",
+    "tadalafil": "358263",
+    "vardenafil": "358274",
+    "isosorbide mononitrate": "28019",
+    "lithium": "6448",
+    "lisinopril": "29046",
+    "furosemide": "4603",
+    "spironolactone": "9997",
+    "potassium chloride": "8591",
+    "digoxin": "3407",
+    "verapamil": "11170",
+    "methotrexate": "6851",
+    "clopidogrel": "32968",
+    "omeprazole": "7646",
+    "simvastatin": "36567",
+    "atorvastatin": "83367",
+    "clarithromycin": "21212",
+    "metformin": "6809",
+    "linezolid": "190376",
+    "sertraline": "36437",
+    "tramadol": "10689",
+    "fluoxetine": "4493",
+    "phenelzine": "8123",
+    "selegiline": "9639",
+    "sumatriptan": "37418",
+    "alprazolam": "596",
+    "oxycodone": "7804",
+    "diazepam": "3322",
+    "morphine": "7052",
+    "lorazepam": "6470",
+    "fentanyl": "4337",
+    "ciprofloxacin": "2551",
+    "tizanidine": "57258",
+    "theophylline": "10438",
+    "levofloxacin": "82122",
+    "haloperidol": "5093",
+    "sotalol": "9947",
+    "azithromycin": "18631",
+    "metoprolol": "6918",
+    "diltiazem": "3443",
+    "atenolol": "1202",
+    "triamterene": "10763",
+    "heparin": "5224",
+    "apixaban": "1364430",
+    "rivaroxaban": "1114195",
+    "dabigatran": "1037042",
+    "insulin": "5856",
+    "propranolol": "8787",
+    "glipizide": "4821",
+    "carbamazepine": "2002",
+    "erythromycin": "4053",
+    "phenytoin": "8183",
+    "valproate": "11118",
+    "lamotrigine": "28439",
+    "amoxicillin": "723",
+    "ampicillin": "733",
+    "acetaminophen": "161",
+    "cephalexin": "2231"
+  },
+  "drug_interactions": [
+    {
+      "drug_a": "warfarin",
+      "drug_b": "ibuprofen",
+      "severity": "CRITICAL",
+      "mechanism": "NSAIDs significantly increase gastrointestinal bleeding risk and potentiate the anticoagulant effect of Warfarin."
+    },
+    {
+      "drug_a": "warfarin",
+      "drug_b": "aspirin",
+      "severity": "CRITICAL",
+      "mechanism": "Combined antiplatelet and anticoagulant effects markedly increase major hemorrhage risk."
+    },
+    {
+      "drug_a": "warfarin",
+      "drug_b": "naproxen",
+      "severity": "CRITICAL",
+      "mechanism": "NSAID-induced mucosal injury plus anticoagulation causes severe GI bleeding risk."
+    },
+    {
+      "drug_a": "warfarin",
+      "drug_b": "ketorolac",
+      "severity": "CRITICAL",
+      "mechanism": "Ketorolac with Warfarin carries extreme risk of life-threatening gastrointestinal hemorrhage."
+    },
+    {
+      "drug_a": "warfarin",
+      "drug_b": "amiodarone",
+      "severity": "CRITICAL",
+      "mechanism": "Amiodarone inhibits CYP2C9 clearance of Warfarin, dangerously elevating INR and bleeding risk."
+    },
+    {
+      "drug_a": "warfarin",
+      "drug_b": "fluconazole",
+      "severity": "CRITICAL",
+      "mechanism": "Fluconazole strongly inhibits CYP2C9, causing acute supratherapeutic INR and hemorrhage."
+    },
+    {
+      "drug_a": "warfarin",
+      "drug_b": "sulfamethoxazole",
+      "severity": "CRITICAL",
+      "mechanism": "Sulfamethoxazole inhibits Warfarin metabolism and displaces protein binding, elevating bleeding risk."
+    },
+    {
+      "drug_a": "nitroglycerin",
+      "drug_b": "sildenafil",
+      "severity": "CRITICAL",
+      "mechanism": "Concurrent organic nitrates and PDE5 inhibitors cause severe, potentially fatal hypotension."
+    },
+    {
+      "drug_a": "nitroglycerin",
+      "drug_b": "tadalafil",
+      "severity": "CRITICAL",
+      "mechanism": "Synergistic vasodilation causes refractory, life-threatening hypotension."
+    },
+    {
+      "drug_a": "nitroglycerin",
+      "drug_b": "vardenafil",
+      "severity": "CRITICAL",
+      "mechanism": "Concurrent nitrates and PDE5 inhibitors can precipitate circulatory collapse."
+    },
+    {
+      "drug_a": "isosorbide mononitrate",
+      "drug_b": "sildenafil",
+      "severity": "CRITICAL",
+      "mechanism": "Concurrent nitrates and PDE5 inhibitors cause severe, potentially fatal hypotension."
+    },
+    {
+      "drug_a": "lithium",
+      "drug_b": "ibuprofen",
+      "severity": "CRITICAL",
+      "mechanism": "NSAIDs reduce renal Lithium clearance, risking acute Lithium neurotoxicity and renal injury."
+    },
+    {
+      "drug_a": "lithium",
+      "drug_b": "naproxen",
+      "severity": "CRITICAL",
+      "mechanism": "NSAIDs decrease renal excretion of Lithium, elevating serum Lithium to toxic levels."
+    },
+    {
+      "drug_a": "lithium",
+      "drug_b": "lisinopril",
+      "severity": "HIGH",
+      "mechanism": "ACE inhibitors reduce glomerular filtration and sodium reabsorption, causing Lithium toxicity."
+    },
+    {
+      "drug_a": "lithium",
+      "drug_b": "furosemide",
+      "severity": "HIGH",
+      "mechanism": "Loop diuretic sodium depletion increases proximal tubular Lithium reabsorption and toxicity."
+    },
+    {
+      "drug_a": "lisinopril",
+      "drug_b": "spironolactone",
+      "severity": "HIGH",
+      "mechanism": "Dual RAAS blockade markedly increases risk of severe hyperkalemia and arrhythmia."
+    },
+    {
+      "drug_a": "lisinopril",
+      "drug_b": "potassium chloride",
+      "severity": "HIGH",
+      "mechanism": "ACE inhibitors impair aldosterone-mediated potassium excretion, risking life-threatening hyperkalemia."
+    },
+    {
+      "drug_a": "spironolactone",
+      "drug_b": "potassium chloride",
+      "severity": "CRITICAL",
+      "mechanism": "Potassium-sparing diuretic plus potassium supplementation causes severe hyperkalemia."
+    },
+    {
+      "drug_a": "digoxin",
+      "drug_b": "amiodarone",
+      "severity": "CRITICAL",
+      "mechanism": "Amiodarone inhibits P-glycoprotein and reduces Digoxin clearance, doubling Digoxin toxicity risk."
+    },
+    {
+      "drug_a": "digoxin",
+      "drug_b": "verapamil",
+      "severity": "CRITICAL",
+      "mechanism": "Verapamil increases Digoxin levels and causes additive AV nodal blockade / bradyarrhythmia."
+    },
+    {
+      "drug_a": "digoxin",
+      "drug_b": "furosemide",
+      "severity": "HIGH",
+      "mechanism": "Loop-diuretic-induced hypokalemia sensitizes myocardium to Digoxin toxicity and arrhythmias."
+    },
+    {
+      "drug_a": "methotrexate",
+      "drug_b": "ibuprofen",
+      "severity": "CRITICAL",
+      "mechanism": "NSAIDs impair renal Methotrexate clearance, risking pancytopenia and organ toxicity."
+    },
+    {
+      "drug_a": "methotrexate",
+      "drug_b": "sulfamethoxazole",
+      "severity": "CRITICAL",
+      "mechanism": "Additive folate antagonism and decreased renal clearance cause severe bone marrow suppression."
+    },
+    {
+      "drug_a": "clopidogrel",
+      "drug_b": "omeprazole",
+      "severity": "HIGH",
+      "mechanism": "Omeprazole inhibits CYP2C19 activation of Clopidogrel, reducing antiplatelet efficacy and increasing stent thrombosis risk."
+    },
+    {
+      "drug_a": "simvastatin",
+      "drug_b": "amiodarone",
+      "severity": "HIGH",
+      "mechanism": "CYP3A4 inhibition elevates Simvastatin exposure, increasing myopathy and rhabdomyolysis risk."
+    },
+    {
+      "drug_a": "simvastatin",
+      "drug_b": "clarithromycin",
+      "severity": "CRITICAL",
+      "mechanism": "Strong CYP3A4 inhibition markedly increases Simvastatin toxicity and acute rhabdomyolysis risk."
+    },
+    {
+      "drug_a": "atorvastatin",
+      "drug_b": "clarithromycin",
+      "severity": "HIGH",
+      "mechanism": "Clarithromycin inhibits CYP3A4 metabolism of Atorvastatin, raising rhabdomyolysis risk."
+    },
+    {
+      "drug_a": "linezolid",
+      "drug_b": "sertraline",
+      "severity": "CRITICAL",
+      "mechanism": "Linezolid MAO inhibition plus SSRI triggers potentially fatal serotonin syndrome."
+    },
+    {
+      "drug_a": "tramadol",
+      "drug_b": "sertraline",
+      "severity": "HIGH",
+      "mechanism": "Combined serotonergic activity increases serotonin syndrome and seizure risk."
+    },
+    {
+      "drug_a": "fluoxetine",
+      "drug_b": "phenelzine",
+      "severity": "CRITICAL",
+      "mechanism": "Concurrent SSRI and MAOI can cause lethal serotonin syndrome and hypertensive crisis."
+    },
+    {
+      "drug_a": "selegiline",
+      "drug_b": "sumatriptan",
+      "severity": "HIGH",
+      "mechanism": "MAO-B inhibition reduces triptan clearance and elevates serotonin syndrome risk."
+    },
+    {
+      "drug_a": "alprazolam",
+      "drug_b": "oxycodone",
+      "severity": "CRITICAL",
+      "mechanism": "Concurrent benzodiazepine and opioid causes profound CNS/respiratory depression and overdose risk."
+    },
+    {
+      "drug_a": "diazepam",
+      "drug_b": "morphine",
+      "severity": "CRITICAL",
+      "mechanism": "Synergistic CNS and respiratory depression increases risk of fatal apnea."
+    },
+    {
+      "drug_a": "lorazepam",
+      "drug_b": "fentanyl",
+      "severity": "CRITICAL",
+      "mechanism": "Combined benzodiazepine and potent opioid dramatically increases respiratory arrest risk."
+    },
+    {
+      "drug_a": "ciprofloxacin",
+      "drug_b": "tizanidine",
+      "severity": "CRITICAL",
+      "mechanism": "Strong CYP1A2 inhibition massively increases Tizanidine levels, causing severe hypotension and sedation."
+    },
+    {
+      "drug_a": "ciprofloxacin",
+      "drug_b": "theophylline",
+      "severity": "HIGH",
+      "mechanism": "CYP1A2 inhibition elevates Theophylline levels, risking seizures and arrhythmias."
+    },
+    {
+      "drug_a": "amiodarone",
+      "drug_b": "levofloxacin",
+      "severity": "CRITICAL",
+      "mechanism": "Additive QT prolongation markedly increases risk of Torsades de Pointes."
+    },
+    {
+      "drug_a": "haloperidol",
+      "drug_b": "amiodarone",
+      "severity": "CRITICAL",
+      "mechanism": "Additive QT prolongation elevates risk of fatal ventricular arrhythmia."
+    },
+    {
+      "drug_a": "sotalol",
+      "drug_b": "azithromycin",
+      "severity": "CRITICAL",
+      "mechanism": "Additive QT interval prolongation increases risk of Torsades de Pointes."
+    },
+    {
+      "drug_a": "verapamil",
+      "drug_b": "metoprolol",
+      "severity": "CRITICAL",
+      "mechanism": "Combined non-DHP calcium channel blocker and beta-blocker risks severe bradycardia, AV block, and cardiogenic shock."
+    },
+    {
+      "drug_a": "diltiazem",
+      "drug_b": "atenolol",
+      "severity": "CRITICAL",
+      "mechanism": "Additive negative chronotropic/inotropic effects risk heart block and hypotension."
+    },
+    {
+      "drug_a": "potassium chloride",
+      "drug_b": "triamterene",
+      "severity": "CRITICAL",
+      "mechanism": "Potassium-sparing diuretic with potassium supplementation causes dangerous hyperkalemia."
+    },
+    {
+      "drug_a": "heparin",
+      "drug_b": "aspirin",
+      "severity": "HIGH",
+      "mechanism": "Concurrent anticoagulant and antiplatelet therapy substantially elevates bleeding risk."
+    },
+    {
+      "drug_a": "apixaban",
+      "drug_b": "ibuprofen",
+      "severity": "CRITICAL",
+      "mechanism": "Direct Factor Xa inhibitor plus NSAID significantly elevates major GI and intracranial bleeding risk."
+    },
+    {
+      "drug_a": "rivaroxaban",
+      "drug_b": "naproxen",
+      "severity": "CRITICAL",
+      "mechanism": "DOAC plus NSAID significantly elevates major hemorrhage risk."
+    },
+    {
+      "drug_a": "dabigatran",
+      "drug_b": "ketorolac",
+      "severity": "CRITICAL",
+      "mechanism": "Direct thrombin inhibitor plus Ketorolac carries severe bleeding risk."
+    },
+    {
+      "drug_a": "insulin",
+      "drug_b": "propranolol",
+      "severity": "HIGH",
+      "mechanism": "Non-selective beta-blockers mask tachycardia warning signs of severe hypoglycemia and impair recovery."
+    },
+    {
+      "drug_a": "glipizide",
+      "drug_b": "fluconazole",
+      "severity": "HIGH",
+      "mechanism": "CYP2C9 inhibition increases sulfonylurea exposure, causing prolonged severe hypoglycemia."
+    },
+    {
+      "drug_a": "carbamazepine",
+      "drug_b": "erythromycin",
+      "severity": "HIGH",
+      "mechanism": "CYP3A4 inhibition elevates Carbamazepine concentrations, causing ataxia and neurotoxicity."
+    },
+    {
+      "drug_a": "valproate",
+      "drug_b": "lamotrigine",
+      "severity": "CRITICAL",
+      "mechanism": "Valproate inhibits Lamotrigine glucuronidation, doubling levels and risking Stevens-Johnson syndrome."
+    }
+  ],
+  "allergy_classes": [
+    {
+      "allergy_keyword": "penicillin",
+      "class_name": "Penicillin-class beta-lactams",
+      "cross_reactive_drugs": [
+        "penicillin",
+        "penicillin v",
+        "penicillin g",
+        "amoxicillin",
+        "ampicillin",
+        "piperacillin",
+        "nafcillin",
+        "oxacillin",
+        "dicloxacillin",
+        "augmentin",
+        "amoxicillin-clavulanate"
+      ]
+    },
+    {
+      "allergy_keyword": "cephalosporin",
+      "class_name": "Cephalosporins",
+      "cross_reactive_drugs": [
+        "cephalexin",
+        "cefazolin",
+        "ceftriaxone",
+        "cefuroxime",
+        "cefdinir",
+        "cefepime"
+      ]
+    },
+    {
+      "allergy_keyword": "sulfa",
+      "class_name": "Sulfonamides",
+      "cross_reactive_drugs": [
+        "sulfamethoxazole",
+        "trimethoprim-sulfamethoxazole",
+        "bactrim",
+        "sulfasalazine",
+        "sulfadiazine",
+        "furosemide",
+        "hydrochlorothiazide",
+        "celecoxib"
+      ]
+    },
+    {
+      "allergy_keyword": "nsaid",
+      "class_name": "Nonsteroidal anti-inflammatory drugs (NSAIDs)",
+      "cross_reactive_drugs": [
+        "ibuprofen",
+        "naproxen",
+        "aspirin",
+        "ketorolac",
+        "meloxicam",
+        "diclofenac",
+        "indomethacin",
+        "celecoxib"
+      ]
+    },
+    {
+      "allergy_keyword": "aspirin",
+      "class_name": "Salicylates / cross-reactive NSAIDs",
+      "cross_reactive_drugs": [
+        "aspirin",
+        "ibuprofen",
+        "naproxen",
+        "ketorolac",
+        "meloxicam"
+      ]
+    },
+    {
+      "allergy_keyword": "opioid",
+      "class_name": "Opioid analgesics",
+      "cross_reactive_drugs": [
+        "morphine",
+        "oxycodone",
+        "hydrocodone",
+        "hydromorphone",
+        "fentanyl",
+        "codeine",
+        "tramadol"
+      ]
+    },
+    {
+      "allergy_keyword": "ace inhibitor",
+      "class_name": "ACE inhibitors",
+      "cross_reactive_drugs": [
+        "lisinopril",
+        "enalapril",
+        "ramipril",
+        "benazepril",
+        "captopril"
+      ]
+    },
+    {
+      "allergy_keyword": "macrolide",
+      "class_name": "Macrolide antibiotics",
+      "cross_reactive_drugs": [
+        "azithromycin",
+        "clarithromycin",
+        "erythromycin"
+      ]
+    },
+    {
+      "allergy_keyword": "fluoroquinolone",
+      "class_name": "Fluoroquinolone antibiotics",
+      "cross_reactive_drugs": [
+        "ciprofloxacin",
+        "levofloxacin",
+        "moxifloxacin"
+      ]
+    },
+    {
+      "allergy_keyword": "statin",
+      "class_name": "HMG-CoA reductase inhibitors (Statins)",
+      "cross_reactive_drugs": [
+        "atorvastatin",
+        "simvastatin",
+        "rosuvastatin",
+        "pravastatin"
+      ]
+    }
+  ]
+}

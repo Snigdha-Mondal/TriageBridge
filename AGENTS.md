@@ -24,7 +24,7 @@
 
 - **Runtime & Framework:** Node.js 20+, Next.js 15 (App Router), TypeScript, Tailwind CSS.
 - **Validation & Schemas:** `zod` for runtime validation synchronized with TypeScript types and Gemini `responseSchema`.
-- **Multimodal Extraction Model:** `@google/genai` using `gemini-2.5-flash` with strict `responseSchema` structured JSON output and mandatory `source_ref` citations.
+- **Multimodal Extraction Model:** `@google/genai` using `gemini-3.5-flash-lite` with strict `responseSchema` structured JSON output and mandatory `source_ref` citations.
 - **Clinical Verification & Offline Fallback:** NIH RxNav REST API with a hard `3000ms` `AbortController` timeout falling back deterministically to `data/interactions_fallback.json`.
 - **Human-in-the-Loop Safety Gate:** `effective_confidence < 0.75` or any document conflict sets `NEEDS_CONFIRM` / `CONFLICT` and locks final QR/FHIR export until explicitly confirmed by a human.
 - **Interoperability Format:** Standard HL7 FHIR R4 `Bundle` JSON + minified JSON QR code (no live Epic/Cerner EHR integration in MVP).

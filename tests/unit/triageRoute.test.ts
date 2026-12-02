@@ -115,6 +115,7 @@ describe("extractWithGemini & API routes", () => {
     const body = await res.json();
     expect(body.status).toBe("ok");
     expect(body.gemini_configured).toBe(true);
+    expect(body.fallback_rules_loaded).toBe(true);
     expect(JSON.stringify(body)).not.toContain("test-placeholder-key");
   });
 
@@ -177,10 +178,13 @@ describe("extractWithGemini & API routes", () => {
     const res = await triagePost(okReq);
     expect(res.status).toBe(200);
     const packet = await res.json();
+    expect(packet.triage_urgency).toBe("CRITICAL");
     expect(packet.requires_signoff).toBe(true);
-    expect(packet.medications[0].status).toBe("VERIFIED");
+    expect(packet.medications[0].rxcui).toBe("11289");
     expect(packet.medications[1].status).toBe("NEEDS_CONFIRM");
     expect(packet.medications[1].last_taken).toBe("Unknown — ask caregiver");
+    expect(packet.interaction_alerts.length).toBeGreaterThanOrEqual(1);
+    expect(packet.interaction_alerts[0].severity).toBe("CRITICAL");
 
     delete process.env.GEMINI_API_KEY;
     const noKeyReq = new Request("http://localhost/api/triage", {

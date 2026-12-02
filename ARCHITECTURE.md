@@ -5,9 +5,9 @@
 
 | Responsibility | Handled By | Rationale |
 | :--- | :--- | :--- |
-| Reading skewed/blurry labels & handwritten notes | **Gemini 2.5 Flash (Vision)** | Handles orientation, glare, handwriting, partial text |
-| Transcribing panicked or multilingual voice memos | **Gemini 2.5 Flash (Audio)** | Extracts symptoms, timestamps, medications from raw audio |
-| Detecting cross-document contradictions | **Gemini 2.5 Flash (Reasoning)** | Semantic comparison across images, audio, and text |
+| Reading skewed/blurry labels & handwritten notes | **Gemini 3.5 Flash-Lite (Vision)** | Handles orientation, glare, handwriting, partial text |
+| Transcribing panicked or multilingual voice memos | **Gemini 3.5 Flash-Lite (Audio)** | Extracts symptoms, timestamps, medications from raw audio |
+| Detecting cross-document contradictions | **Gemini 3.5 Flash-Lite (Reasoning)** | Semantic comparison across images, audio, and text |
 | Validating JSON structure & required types | **Deterministic (`Zod`)** | Zero tolerance for malformed or missing fields |
 | Drug-drug & drug-allergy interaction checking | **Deterministic (`rxnav.ts` + local fallback)** | LLMs must never be the sole clinical safety authority |
 | Confidence tiering & export gating | **Deterministic (`safetyGate.ts`)** | Enforces `effective_confidence < 0.75` lock |
@@ -25,7 +25,7 @@
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                     NEXT.JS API ROUTE (/api/triage)                         │
 │  1. Input Guardrails (MIME check, size <= 15MB, count/duration bounds)      │
-│  2. Gemini 2.5 Flash Multimodal Call (Strict responseSchema JSON)           │
+│  2. Gemini 3.5 Flash-Lite Multimodal Call (Strict responseSchema JSON)     │
 │  3. Zod Schema Validator (Rejects malformed LLM output cleanly)             │
 └───────────────────────────────────┬─────────────────────────────────────────┘
                                     │ Validated Extraction JSON

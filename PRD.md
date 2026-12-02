@@ -21,7 +21,7 @@
 - Ships with 1-click **"Load Sample Crisis Kit"** buttons (synthetic non-PHI images + audio + notes) for offline or no-mic demos.
 
 ### B. Gemini Multimodal Extraction & Reconciliation Engine
-- Single-pass `gemini-2.5-flash` extraction using strict `responseSchema` producing `triage_urgency`, `chief_complaint`, `allergies[]`, `medications[]`, and `conflicts[]`.
+- Single-pass `gemini-3.5-flash-lite` extraction using strict `responseSchema` producing `triage_urgency`, `chief_complaint`, `allergies[]`, `medications[]`, and `conflicts[]`.
 - Every extracted item cites a concrete `source_ref` (e.g., `img_1 pill bottle` or `audio 0:04-0:11`).
 - Translates non-English audio/packaging into English clinical terms while preserving `raw_name` verbatim.
 - Detects cross-source contradictions (e.g., discharge paper vs. handwritten sticky note) and flags them in `conflicts[]`.

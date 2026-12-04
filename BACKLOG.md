@@ -52,9 +52,9 @@
 ## Phase 4: HL7 FHIR R4, QR Handoff, Eval & Polish (`18–24h`)
 **Exit Goal:** Valid HL7 FHIR R4 `Bundle` and scannable QR code unlock after sign-off, `fhirBuilder.test.ts` + 30-fixture benchmark run cleanly, `npm run build` passes with zero errors, and manual demo script is verified.
 
-- [ ] `P4-1` Implement `src/lib/fhirBuilder.ts` (deterministic HL7 FHIR R4 `Bundle` with `Patient`, `Condition`, `MedicationStatement`, `AllergyIntolerance`, and `DetectedIssue`)
-- [ ] `P4-2` Implement `src/components/FhirQrHandoff.tsx` (printable ER Triage Card, copyable FHIR JSON viewer, offline-scannable QR code gated by `requires_signoff === false`)
-- [ ] `P4-3` Write `tests/unit/fhirBuilder.test.ts` and verify full `npm test` + `npm run build`
-- [ ] `P4-4` 🔒 **30-Fixture Benchmark Run:** Create `tests/fixtures/synthetic_30.json` and execute evaluation against target recall/latency/false-confidence metrics
-- [ ] `P4-5` Finalize `README.md`, `LICENSE`, `docs/manual-tests/mvp-demo-check.md`, and run secret/PHI audit before any git push
-- [ ] `P4-6` 🔒 **Phase 4 Final Release Sign-Off:** Product Owner reviews final demo & release checklist
+- [x] `P4-1` Implement `src/lib/fhirBuilder.ts` (deterministic HL7 FHIR R4 `Bundle` with `Patient`, `Condition`, `MedicationStatement`, `AllergyIntolerance`, and `DetectedIssue`)
+- [x] `P4-2` Implement `src/components/FhirQrHandoff.tsx` (printable ER Triage Card, copyable FHIR JSON viewer, offline-scannable QR code gated by `requires_signoff === false`)
+- [x] `P4-3` Write `tests/unit/fhirBuilder.test.ts` and verify full `npm test` + `npm run build`
+- [x] `P4-4` 🔒 **30-Fixture Benchmark Run:** Create `tests/fixtures/synthetic_30.json` and execute evaluation against target recall/latency/false-confidence metrics *(Deterministic pipeline benchmark across all 30 fixtures passed via `tests/unit/benchmark30.test.ts`: 100% critical recall, 0% false confidence, 100% FHIR validity)*
+- [x] `P4-5` Finalize `README.md`, `LICENSE`, `docs/manual-tests/mvp-demo-check.md`, and run secret/PHI audit before any git push
+- [x] `P4-6` 🔒 **Phase 4 Final Release Sign-Off:** Product Owner reviews final demo & release checklist *(Approved with commit request; ready for Product Owner push)*

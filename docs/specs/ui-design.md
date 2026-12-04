@@ -17,4 +17,4 @@ Never build a chat window. Use a crisp 3-stage single-screen emergency workspace
    - `"Clear Session"` button wipes all in-memory state immediately.
 3. **Clinical Handoff (`FhirQrHandoff.tsx`)**:
    - **Locked** (`disabled` with clear counter of unresolved items) while `requires_signoff === true`.
-   - Once unlocked: displays printable ER Triage Card, copyable HL7 FHIR R4 `Bundle` JSON viewer, and scannable QR code.
+   - Once unlocked: displays printable ER Triage Card (`window.print()`), copyable/downloadable HL7 FHIR R4 `Bundle` JSON viewer, and offline-scannable QR code (`qrcode` data URL).

@@ -1,0 +1,63 @@
+{
+  "id": "pediatric_fever",
+  "title": "Pediatric High Fever & Allergy Alert (Sam Rivera, 6)",
+  "description": "Clinic allergy card + Urgent Care Amoxicillin bottle triggering deterministic Penicillin cross-reactivity alert.",
+  "preferred_output_language": "en",
+  "text_notes": "Sam (6) has a 102.8F fever since afternoon. Given Children's Tylenol 160mg at 4 PM and started Amoxil from urgent care at 5 PM, but clinic card says Penicillin anaphylaxis.",
+  "images": [
+    {
+      "id": "img_1",
+      "file": "img_1_clinic_card.jpg",
+      "mime_type": "image/jpeg",
+      "label": "pediatric_clinic_card.jpg"
+    },
+    {
+      "id": "img_2",
+      "file": "img_2_amoxicillin_bottle.jpg",
+      "mime_type": "image/jpeg",
+      "label": "amoxil_rx_bottle.jpg"
+    }
+  ],
+  "audio": {
+    "file": "audio_memo.wav",
+    "mime_type": "audio/wav",
+    "duration_sec": 2.0
+  },
+  "offline_extraction": {
+    "triage_urgency": "MODERATE",
+    "chief_complaint": {
+      "summary": "High fever (102.8F) since afternoon; recent antibiotic initiation",
+      "source_ref": "img_1 (clinic card) + patient_notes",
+      "confidence": 0.93
+    },
+    "allergies": [
+      {
+        "substance": "Penicillin",
+        "reaction": "Anaphylaxis",
+        "confidence": 0.98,
+        "source_ref": "img_1 (clinic card alert box)"
+      }
+    ],
+    "medications": [
+      {
+        "raw_name": "Amoxil (Amoxicillin)",
+        "generic_name": "Amoxicillin",
+        "dosage": "250 mg / 5 mL (5 mL)",
+        "frequency": "Twice daily for 7 days",
+        "last_taken": "5:00 PM today",
+        "confidence": 0.95,
+        "source_ref": "img_2 (urgent care rx bottle)"
+      },
+      {
+        "raw_name": "Children's Tylenol 160mg",
+        "generic_name": "Acetaminophen",
+        "dosage": "160 mg",
+        "frequency": "",
+        "last_taken": "4:00 PM today",
+        "confidence": 0.89,
+        "source_ref": "img_1 (clinic card) + patient_notes"
+      }
+    ],
+    "conflicts": []
+  }
+}

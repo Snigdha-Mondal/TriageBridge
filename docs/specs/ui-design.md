@@ -12,8 +12,8 @@ Never build a chat window. Use a crisp 3-stage single-screen emergency workspace
    - Clear non-diagnostic / zero-storage consent banner.
 2. **Verification Board (`InteractionBanner.tsx` + `VerificationBoard.tsx`)**:
    - Full-width high-contrast red `CRITICAL_ALERT` banner at top when interactions or allergy matches fire.
-   - Color-coded cards: Green (`VERIFIED`), Amber (`NEEDS_CONFIRM` with inline dosage edit + 1-tap Confirm), Orange/Red (`CONFLICT` side-by-side resolution).
-   - Every item displays clickable/visible `source_ref` evidence.
+   - Color-coded cards: Green (`VERIFIED`), Amber (`NEEDS_CONFIRM` with inline dosage/frequency/last-taken edit + 1-tap Confirm), Orange/Red (`CONFLICT` with `"Confirm Active Truth"` resolution).
+   - Every item displays a clickable `Source: ...` button opening an evidence modal showing the cited image attachment or audio/note reference.
    - `"Clear Session"` button wipes all in-memory state immediately.
 3. **Clinical Handoff (`FhirQrHandoff.tsx`)**:
    - **Locked** (`disabled` with clear counter of unresolved items) while `requires_signoff === true`.

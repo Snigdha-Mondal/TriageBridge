@@ -33,19 +33,19 @@
 - [x] `P2-3` Implement `src/lib/safetyGate.ts` (effective confidence formula, `< 0.75` -> `NEEDS_CONFIRM`, conflict enforcement, allergy cross-check, urgency escalation, `requires_signoff` flag)
 - [x] `P2-4` Wire `rxnav.ts` + `safetyGate.ts` into `src/app/api/triage/route.ts`
 - [x] `P2-5` Write and run Phase 2 unit tests (`safetyGate.test.ts`, `rxnavFallback.test.ts`, prompt-injection & malformed media guardrails)
-- [ ] `P2-6` 🔒 **Phase 2 Exit Sign-Off:** Demonstrate deterministic fallback + safety-gate test results and get approval for Phase 3
+- [x] `P2-6` 🔒 **Phase 2 Exit Sign-Off:** Demonstrate deterministic fallback + safety-gate test results and get approval for Phase 3
 
 ---
 
 ## Phase 3: Verification UI & Sample Crisis Kits (`12–18h`)
 **Exit Goal:** Single-screen UI supports photo/audio/note upload (with client-side image compression) AND 1-click Sample Crisis Kits; displays color-coded verification tiers, source citations, red critical banners, and blocks export until `NEEDS_CONFIRM` / `CONFLICT` items are confirmed.
 
-- [ ] `P3-1` Build synthetic non-PHI demo assets in `data/sample_kits/` (`kit_elderly_fall` with Warfarin+Ibuprofen + sticky-note conflict, `kit_pediatric_fever` with Penicillin+Amoxicillin alert)
-- [ ] `P3-2` Implement `src/components/IntakeDropzone.tsx` (up to 6 images with `<canvas>` resize to `1600px`, audio recorder/upload up to 60s, notes, 1-click Sample Kit loader, consent disclaimer)
-- [ ] `P3-3` Implement `src/components/InteractionBanner.tsx` (high-contrast red `CRITICAL_ALERT` banner with mechanism and verification source)
-- [ ] `P3-4` Implement `src/components/VerificationBoard.tsx` (Green/Amber/Orange cards, clickable `source_ref`, inline dosage edit, 1-tap Confirm, side-by-side conflict resolver)
-- [ ] `P3-5` Assemble `src/app/page.tsx` single-screen intake -> verification -> handoff state machine (ephemeral memory only, "Clear Session" reset)
-- [ ] `P3-6` 🔒 **Phase 3 Exit Sign-Off:** Verify 1-click Sample Kit + confirmation lock flow in real browser and get approval for Phase 4
+- [x] `P3-1` Build synthetic non-PHI demo assets in `data/sample_kits/` (`kit_elderly_fall` with Warfarin+Ibuprofen + sticky-note conflict, `kit_pediatric_fever` with Penicillin+Amoxicillin alert)
+- [x] `P3-2` Implement `src/components/IntakeDropzone.tsx` (up to 6 images with `<canvas>` resize to `1600px`, audio recorder/upload up to 60s, notes, 1-click Sample Kit loader, consent disclaimer)
+- [x] `P3-3` Implement `src/components/InteractionBanner.tsx` (high-contrast red `CRITICAL_ALERT` banner with mechanism and verification source)
+- [x] `P3-4` Implement `src/components/VerificationBoard.tsx` (Green/Amber/Orange cards, clickable `source_ref`, inline dosage edit, 1-tap Confirm, side-by-side conflict resolver)
+- [x] `P3-5` Assemble `src/app/page.tsx` single-screen intake -> verification -> handoff state machine (ephemeral memory only, "Clear Session" reset)
+- [x] `P3-6` 🔒 **Phase 3 Exit Sign-Off:** Verify 1-click Sample Kit + confirmation lock flow in real browser and get approval for Phase 4
 
 ---
 

@@ -1,0 +1,84 @@
+{
+  "id": "elderly_fall",
+  "title": "Elderly Fall & Dizziness (John Doe, 76)",
+  "description": "3 messy images (Coumadin bottle, smudged Advil label, discharge summary + sticky note), 2s synthetic audio placeholder, and caregiver notes.",
+  "preferred_output_language": "en",
+  "text_notes": "My dad John (76) got really dizzy around 6 PM. He takes Coumadin 5mg at night, took Advil for knee pain around 5 PM, and we stopped his blue Metoprolol pill Tuesday.",
+  "images": [
+    {
+      "id": "img_1",
+      "file": "img_1_coumadin_bottle.jpg",
+      "mime_type": "image/jpeg",
+      "label": "pill_bottle_coumadin.jpg"
+    },
+    {
+      "id": "img_2",
+      "file": "img_2_ibuprofen_blurry.jpg",
+      "mime_type": "image/jpeg",
+      "label": "blurry_advil_label.jpg"
+    },
+    {
+      "id": "img_3",
+      "file": "img_3_discharge_and_note.jpg",
+      "mime_type": "image/jpeg",
+      "label": "discharge_and_sticky_note.jpg"
+    }
+  ],
+  "audio": {
+    "file": "audio_memo.wav",
+    "mime_type": "audio/wav",
+    "duration_sec": 2.0
+  },
+  "offline_extraction": {
+    "triage_urgency": "HIGH",
+    "chief_complaint": {
+      "summary": "Acute dizziness and near-syncope onset ~6:00 PM",
+      "source_ref": "patient_notes + img_3 (sticky note)",
+      "confidence": 0.94
+    },
+    "allergies": [
+      {
+        "substance": "Penicillin",
+        "reaction": "Hives",
+        "confidence": 0.96,
+        "source_ref": "img_3 (discharge summary header)"
+      }
+    ],
+    "medications": [
+      {
+        "raw_name": "Coumadin 5mg",
+        "generic_name": "Warfarin",
+        "dosage": "5 mg",
+        "frequency": "Once daily at bedtime",
+        "last_taken": "Last night",
+        "confidence": 0.95,
+        "source_ref": "img_1 (pill bottle label)"
+      },
+      {
+        "raw_name": "Advil (Ibuprofen)",
+        "generic_name": "Ibuprofen",
+        "dosage": "unclear",
+        "frequency": "As needed for knee pain",
+        "last_taken": "5:00 PM today",
+        "confidence": 0.56,
+        "source_ref": "img_2 (smudged label) + patient_notes"
+      },
+      {
+        "raw_name": "Metoprolol Succinate 50 mg",
+        "generic_name": "Metoprolol",
+        "dosage": "50 mg",
+        "frequency": "Once daily",
+        "last_taken": "Stopped Tuesday per caregiver note",
+        "confidence": 0.88,
+        "source_ref": "img_3 (discharge summary vs. yellow sticky note)"
+      }
+    ],
+    "conflicts": [
+      {
+        "field": "Metoprolol dosage",
+        "description": "Discharge summary lists Metoprolol Succinate 50 mg daily; handwritten sticky note states 'Stopped the blue Metoprolol pill on Tuesday - felt dizzy'.",
+        "requires_human_confirmation": true
+      }
+    ]
+  }
+}

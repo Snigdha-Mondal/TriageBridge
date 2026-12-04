@@ -49,3 +49,7 @@ Returns a Zod-validated `TriagePacket` containing:
 
 ## 2. `GET /api/health`
 - Returns `200 OK` with `{ status: "ok", gemini_configured: boolean, fallback_rules_loaded: boolean }` (never expose API key values).
+
+## 3. `GET /api/sample-kits?kit=elderly_fall|pediatric_fever`
+- Loads synthetic non-PHI assets from `data/sample_kits/` and runs deterministic offline `safetyGate.ts` (without external network calls).
+- Returns `200 OK` with `{ id, title, description, request, offline_packet }` or `400 Bad Request` on unknown `kit` id.

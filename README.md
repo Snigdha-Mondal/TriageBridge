@@ -62,8 +62,6 @@ TriageBridge runs as a single-screen, three-stage workflow (`src/app/page.tsx`, 
 ## Medical & Prototype Disclaimer
 TriageBridge is a clinical intake and medication reconciliation prototype—not an FDA-cleared medical device, diagnostic engine, or prescribing tool. All outputs must be verified by a licensed clinician before medical action. All sample kits in `data/sample_kits/` and fixtures in `tests/fixtures/` use strictly fictional, non-PHI data.
 
-## Engineering Control Plane
-Built iteratively using the DeftBench AI Agent Loop ([AGENTS.md](./AGENTS.md), [ENGINEERING_PLAYBOOK.md](./ENGINEERING_PLAYBOOK.md), [PRD.md](./PRD.md), [ARCHITECTURE.md](./ARCHITECTURE.md), [BACKLOG.md](./BACKLOG.md), [PROGRESS.md](./PROGRESS.md)).
 
 ## License
 [MIT](./LICENSE)

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FhirQrHandoff } from "@/components/FhirQrHandoff";
 import {
@@ -10,6 +11,7 @@ import {
 } from "@/components/IntakeDropzone";
 import { InteractionBanner } from "@/components/InteractionBanner";
 import { PipelineDiagram } from "@/components/PipelineDiagram";
+import { TactileButton } from "@/components/TactileButton";
 import { VerificationBoard } from "@/components/VerificationBoard";
 import type { LoadedSampleKit, SampleKitId } from "@/lib/sampleKits";
 import type { TriagePacket, VerifiedMedication } from "@/lib/schemas";
@@ -43,7 +45,6 @@ function isMedicationInCriticalAlert(
 }
 
 export default function HomePage() {
-  const [showAnnouncement, setShowAnnouncement] = useState(true);
   const [images, setImages] = useState<ClientImageInput[]>([]);
   const [audio, setAudio] = useState<ClientAudioInput | null>(null);
   const [textNotes, setTextNotes] = useState("");
@@ -216,34 +217,6 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-parchment text-off-black">
-      {/* Announcement Bar (#000000 Ink) */}
-      {showAnnouncement && (
-        <div className="w-full bg-ink px-4 py-2.5 text-parchment print:hidden">
-          <div className="mx-auto flex max-w-[1432px] items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3 text-[13px] md:text-[14px]">
-              <span>
-                EPHEMERAL ZERO-PHI SESSION • GEMINI 3.5 FLASH-LITE + NIH RXNAV
-                DETERMINISTIC GATE
-              </span>
-              <a
-                href="#intake"
-                className="rounded-full border border-parchment px-3 py-0.5 text-[12px] uppercase tracking-[-0.033em] text-parchment transition-colors hover:bg-parchment hover:text-ink"
-              >
-                HL7 FHIR R4
-              </a>
-            </div>
-            <button
-              type="button"
-              aria-label="Dismiss announcement"
-              onClick={() => setShowAnnouncement(false)}
-              className="text-[16px] leading-none text-parchment hover:opacity-75"
-            >
-              ×
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* Navigation Bar */}
       <header className="mx-auto flex h-20 max-w-[1432px] items-center justify-between gap-6 px-6 md:px-10 print:hidden">
         <a href="#" className="flex items-center gap-2.5">
@@ -287,19 +260,13 @@ export default function HomePage() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={handleClearSession}
-            className="rounded-[100px] border border-off-black bg-transparent px-5 py-2.5 text-[12px] uppercase tracking-[-0.033em] text-off-black transition-colors hover:bg-off-black hover:text-parchment"
-          >
-            Clear Session
-          </button>
-          <a
-            href="#intake"
-            className="hidden rounded-[100px] bg-off-black px-5 py-2.5 text-[12px] uppercase tracking-[-0.033em] text-parchment sm:inline-block"
-          >
-            Start Intake
-          </a>
+          <TactileButton size="sm" onClick={handleClearSession}>
+            <span>Clear Session</span>
+          </TactileButton>
+          <TactileButton size="sm" href="#intake" className="hidden sm:inline-flex">
+            <span>Start Intake</span>
+            <ArrowRightIcon aria-hidden="true" size={14} weight="bold" />
+          </TactileButton>
         </div>
       </header>
 
@@ -319,34 +286,26 @@ export default function HomePage() {
           />
 
           <div className="relative z-10 mx-auto max-w-4xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-ash bg-parchment/90 px-4 py-1.5 text-[12px] uppercase tracking-[-0.033em] text-graphite">
-              EMERGENCY CLINICAL RECONCILIATION • ZERO PHI STORAGE
-            </span>
-
-            <h1 className="font-editorial mt-6 text-[44px] font-normal leading-[1.15] tracking-[-0.02em] text-off-black sm:text-[60px] lg:text-[80px]">
-              Messy reality, verified for emergency triage.
+            <h1 className="font-editorial text-[64px] font-normal leading-[1.1] tracking-[-0.02em] text-off-black sm:text-[88px] lg:text-[112px]">
+              TriageBridge
             </h1>
 
-            <p className="mx-auto mt-6 max-w-2xl text-[18px] leading-[1.35] tracking-[-0.02em] text-graphite md:text-[20px]">
-              Turn pill-bottle photos, crumpled discharge sheets, handwritten
-              notes, and multilingual voice memos into interaction-checked HL7
-              FHIR R4 payloads and offline QR handoff cards.
+            <p className="mx-auto mt-6 max-w-3xl text-[22px] leading-[1.35] tracking-[-0.02em] text-graphite md:text-[26px]">
+              Messy reality, verified for emergency triage.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <button
-                type="button"
+              <TactileButton
+                size="md"
                 onClick={() => void handleLoadSampleKit("elderly_fall")}
-                className="rounded-[100px] bg-off-black px-8 py-4 text-[14px] uppercase tracking-[-0.02em] text-parchment transition-opacity hover:opacity-90"
               >
-                Load Elderly Fall Demo
-              </button>
-              <a
-                href="#intake"
-                className="rounded-[100px] border border-off-black bg-transparent px-8 py-4 text-[14px] uppercase tracking-[-0.02em] text-off-black transition-colors hover:bg-off-black hover:text-parchment"
-              >
-                Open Intake Workspace →
-              </a>
+                <span>Load Elderly Fall Demo</span>
+                <ArrowRightIcon aria-hidden="true" size={14} weight="bold" />
+              </TactileButton>
+              <TactileButton size="md" href="#intake">
+                <span>Open Intake Workspace</span>
+                <ArrowRightIcon aria-hidden="true" size={14} weight="bold" />
+              </TactileButton>
             </div>
           </div>
         </section>
@@ -396,19 +355,13 @@ export default function HomePage() {
           </div>
         )}
 
-        {/* Editorial FAQ Accordion */}
+        {/* Editorial FAQ Accordion + Footer */}
         <div className="print:hidden">
           <FaqAccordion />
+          <footer className="border-t border-ash pt-6 text-[12px] uppercase tracking-[-0.033em] text-smoke">
+            <span>NOT AN FDA-CLEARED MEDICAL DEVICE</span>
+          </footer>
         </div>
-
-        {/* Footer */}
-        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-ash pt-8 text-[12px] uppercase tracking-[-0.033em] text-smoke print:hidden">
-          <span>
-            TRIAGEBRIDGE • NOT AN FDA-CLEARED MEDICAL DEVICE • VERIFY ALL
-            OUTPUTS WITH A LICENSED CLINICIAN
-          </span>
-          <span>EPHEMERAL IN-MEMORY PROCESSING • MIT LICENSE</span>
-        </footer>
       </main>
 
       {/* Source Citation Evidence Viewer Modal */}
@@ -424,13 +377,12 @@ export default function HomePage() {
               <h3 className="font-editorial text-[24px] font-normal tracking-[-0.02em] text-off-black">
                 Source Evidence: {inspectedSource.sourceRef}
               </h3>
-              <button
-                type="button"
+              <TactileButton
+                size="sm"
                 onClick={() => setInspectedSource(null)}
-                className="rounded-full border border-off-black px-4 py-1.5 text-[12px] uppercase tracking-[-0.033em] text-off-black hover:bg-off-black hover:text-parchment"
               >
-                Close
-              </button>
+                <span>Close</span>
+              </TactileButton>
             </div>
             <div className="mt-6">
               {inspectedSource.image ? (

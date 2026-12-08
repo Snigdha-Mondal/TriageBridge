@@ -25,6 +25,11 @@
   - Updated `tests/unit/fhirBuilder.test.ts`, `AGENTS.md`, `docs/specs/data-and-schemas.md`, and `docs/specs/ui-design.md`.
 - **2026-12-08 (Vercel Build Font Fix):**
   - Switched `src/app/layout.tsx` from `next/font/google` to `next/font/local` with self-hosted Latin WOFF2 files in `src/app/fonts/` (`jetbrains-mono-400.woff2`, `jetbrains-mono-500.woff2`, `newsreader-400.woff2`), eliminating the `next/font/google` build-time regex crash (`TypeError: Cannot read properties of null (reading '1')`) on Vercel.
+- **2026-12-08 (Copy Cleanup & TactileButton System):**
+  - Removed top Ink announcement bar, hero pill, pipeline outer card/headings, sample-kit/intake helper copy, extra FAQ trailing divider, and extra footer copy (keeping `NOT AN FDA-CLEARED MEDICAL DEVICE`).
+  - Updated hero headline to `TriageBridge` and subhead to `Messy reality, verified for emergency triage.`; updated FAQ heading to `Frequently Asked Questions`.
+  - Added `@phosphor-icons/react` and `src/components/TactileButton.tsx`, replacing all site buttons across `page.tsx`, `IntakeDropzone.tsx`, `VerificationBoard.tsx`, and `FhirQrHandoff.tsx`.
+  - Synced `docs/specs/ui-design.md`.
   - **Observed verification:**
     - `npm run typecheck`: passed (`exit 0`).
     - `npm test`: `7` test files, `23` tests passed (including 30-fixture deterministic benchmark: `100%` critical recall, `0%` false-confidence rate, `100%` FHIR validity).

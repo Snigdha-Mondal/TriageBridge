@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { TactileButton } from "@/components/TactileButton";
 import type { TriagePacket, VerifiedMedication } from "@/lib/schemas";
 
 interface VerificationBoardProps {
@@ -92,15 +94,14 @@ export function VerificationBoard({
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-ash pb-6">
         <div>
           <span className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
-            [02] STEP TWO • HUMAN-IN-THE-LOOP SIGN-OFF • PACKET{" "}
-            {packet.packet_id}
+            PACKET {packet.packet_id}
           </span>
           <h2 className="font-editorial mt-2 text-[32px] font-normal tracking-[-0.02em] text-off-black md:text-[40px]">
             Clinical Verification Board
           </h2>
           <p className="mt-2 text-[16px] leading-[1.35] tracking-[-0.025em] text-graphite">
             Confirm amber fields and resolve cross-source conflicts before
-            unlocking HL7 FHIR R4 & QR export.
+            unlocking ER Triage Card & QR export.
           </p>
         </div>
         <span
@@ -120,13 +121,13 @@ export function VerificationBoard({
           <span className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
             CHIEF COMPLAINT
           </span>
-          <button
-            type="button"
+          <TactileButton
+            size="sm"
             onClick={() => onInspectSourceRef(packet.chief_complaint.source_ref)}
-            className="rounded-full border border-ash bg-parchment px-4 py-1 text-[12px] uppercase tracking-[-0.033em] text-off-black transition-colors hover:border-off-black"
           >
-            Source: {packet.chief_complaint.source_ref} →
-          </button>
+            <span>Source: {packet.chief_complaint.source_ref}</span>
+            <ArrowRightIcon aria-hidden="true" size={14} weight="bold" />
+          </TactileButton>
         </div>
         <p className="font-editorial mt-3 text-[24px] font-normal tracking-[-0.02em] text-off-black">
           {packet.chief_complaint.summary}
@@ -158,13 +159,13 @@ export function VerificationBoard({
                   </p>
                 </div>
                 {conflict.requires_human_confirmation ? (
-                  <button
-                    type="button"
+                  <TactileButton
+                    size="sm"
                     onClick={() => onResolveConflict(idx)}
-                    className="rounded-[100px] bg-off-black px-7 py-3.5 text-[14px] uppercase tracking-[-0.02em] text-parchment transition-opacity hover:opacity-90"
                   >
-                    Confirm Active Truth
-                  </button>
+                    <span>Confirm Active Truth</span>
+                    <ArrowRightIcon aria-hidden="true" size={14} weight="bold" />
+                  </TactileButton>
                 ) : (
                   <span className="rounded-full border border-off-black/30 bg-mint px-4 py-1.5 text-[12px] uppercase tracking-[-0.033em] text-off-black">
                     RESOLVED
@@ -210,21 +211,24 @@ export function VerificationBoard({
                     </span>
                   </div>
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-ash/70 pt-4">
-                    <button
-                      type="button"
+                    <TactileButton
+                      size="sm"
                       onClick={() => onInspectSourceRef(allergy.source_ref)}
-                      className="text-[12px] uppercase tracking-[-0.033em] text-off-black underline underline-offset-4"
                     >
-                      Source: {allergy.source_ref} →
-                    </button>
+                      <span>Source: {allergy.source_ref}</span>
+                      <ArrowRightIcon
+                        aria-hidden="true"
+                        size={14}
+                        weight="bold"
+                      />
+                    </TactileButton>
                     {allergy.status === "NEEDS_CONFIRM" && (
-                      <button
-                        type="button"
+                      <TactileButton
+                        size="sm"
                         onClick={() => onConfirmAllergy(idx)}
-                        className="rounded-[100px] bg-off-black px-5 py-2 text-[12px] uppercase tracking-[-0.033em] text-parchment"
                       >
-                        Confirm
-                      </button>
+                        <span>Confirm</span>
+                      </TactileButton>
                     )}
                   </div>
                 </div>
@@ -337,41 +341,35 @@ export function VerificationBoard({
                 )}
 
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-2">
-                  <button
-                    type="button"
+                  <TactileButton
+                    size="sm"
                     onClick={() => onInspectSourceRef(med.source_ref)}
-                    className="rounded-full border border-ash bg-parchment px-4 py-1.5 text-[12px] uppercase tracking-[-0.033em] text-off-black transition-colors hover:border-off-black"
                   >
-                    Source: {med.source_ref} →
-                  </button>
+                    <span>Source: {med.source_ref}</span>
+                    <ArrowRightIcon aria-hidden="true" size={14} weight="bold" />
+                  </TactileButton>
 
                   <div className="flex items-center gap-3">
                     {!isEditing ? (
-                      <button
-                        type="button"
-                        onClick={() => beginEdit(med)}
-                        className="rounded-[100px] border border-off-black bg-transparent px-5 py-2 text-[12px] uppercase tracking-[-0.033em] text-off-black transition-colors hover:bg-off-black hover:text-parchment"
-                      >
-                        Edit
-                      </button>
+                      <TactileButton size="sm" onClick={() => beginEdit(med)}>
+                        <span>Edit</span>
+                      </TactileButton>
                     ) : (
-                      <button
-                        type="button"
+                      <TactileButton
+                        size="sm"
                         onClick={() => saveAndConfirm(med.id)}
-                        className="rounded-[100px] bg-off-black px-6 py-2.5 text-[12px] uppercase tracking-[-0.033em] text-parchment"
                       >
-                        Save & Confirm
-                      </button>
+                        <span>Save & Confirm</span>
+                      </TactileButton>
                     )}
 
                     {needsAction && !isEditing && (
-                      <button
-                        type="button"
+                      <TactileButton
+                        size="sm"
                         onClick={() => onConfirmMedication(med.id)}
-                        className="rounded-[100px] bg-off-black px-6 py-2.5 text-[12px] uppercase tracking-[-0.033em] text-parchment"
                       >
-                        Confirm
-                      </button>
+                        <span>Confirm</span>
+                      </TactileButton>
                     )}
                   </div>
                 </div>

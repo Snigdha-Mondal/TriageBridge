@@ -13,7 +13,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "When does the handoff gate lock FHIR and QR export?",
-    a: "Effective confidence is penalized deterministically for missing RxCUIs (-0.20) or missing dosages (-0.25). Any record under 0.75, missing frequency, or flagged in a cross-source conflict sets requires_signoff = true and blocks HL7 FHIR R4 and QR export until a human confirms or edits it.",
+    a: "Effective confidence is penalized deterministically for missing RxCUIs (-0.20) or missing dosages (-0.25). Any record under 0.75, missing frequency, or flagged in a cross-source conflict sets requires_signoff = true and blocks ER Triage Card and QR export until a human confirms or edits it.",
   },
   {
     q: "Is any patient health information stored on a server or in localStorage?",
@@ -25,21 +25,26 @@ export function FaqAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" aria-label="Technical FAQ" className="pt-4">
+    <section id="faq" aria-label="Frequently Asked Questions" className="pt-4">
       <div className="border-b border-ash pb-6">
-        <p className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
-          SPECIFICATION NOTES
-        </p>
-        <h2 className="font-editorial mt-2 text-[32px] font-normal tracking-[-0.02em] text-off-black md:text-[48px]">
-          Clinical & engineering guardrails.
+        <h2 className="font-editorial text-[32px] font-normal tracking-[-0.02em] text-off-black md:text-[48px]">
+          Frequently Asked Questions
         </h2>
       </div>
 
       <div>
         {FAQ_ITEMS.map((item, idx) => {
           const isOpen = openIndex === idx;
+          const isLast = idx === FAQ_ITEMS.length - 1;
           return (
-            <div key={item.q} className="border-b border-ash py-8 md:py-10">
+            <div
+              key={item.q}
+              className={`${
+                isLast
+                  ? "pt-8 pb-6 md:pt-10 md:pb-8"
+                  : "border-b border-ash py-8 md:py-10"
+              }`}
+            >
               <button
                 type="button"
                 aria-expanded={isOpen}

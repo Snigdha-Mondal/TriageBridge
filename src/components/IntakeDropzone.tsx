@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { TactileButton } from "@/components/TactileButton";
 import type { SampleKitId } from "@/lib/sampleKits";
 
 export interface ClientImageInput {
@@ -258,74 +260,54 @@ export function IntakeDropzone({
         />
         <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-full border border-off-black/30 bg-parchment/80 px-3.5 py-1 text-[12px] uppercase tracking-[-0.033em] text-off-black">
-                ZERO-PHI DEMO FIXTURES
+            {activeKitTitle && (
+              <span className="mb-3 inline-block rounded-full border border-off-black bg-off-black px-3.5 py-1 text-[12px] uppercase tracking-[-0.033em] text-parchment">
+                LOADED: {activeKitTitle}
               </span>
-              {activeKitTitle && (
-                <span className="rounded-full border border-off-black bg-off-black px-3.5 py-1 text-[12px] uppercase tracking-[-0.033em] text-parchment">
-                  LOADED: {activeKitTitle}
-                </span>
-              )}
-            </div>
-            <h3 className="font-editorial mt-4 text-[24px] font-normal tracking-[-0.02em] text-off-black md:text-[32px]">
+            )}
+            <h3 className="font-editorial text-[24px] font-normal tracking-[-0.02em] text-off-black md:text-[32px]">
               1-Click Offline Sample Crisis Kits
             </h3>
-            <p className="mt-2 text-[16px] leading-[1.35] tracking-[-0.025em] text-graphite">
-              Load synthetic pill-bottle labels, smudged prescriptions, and
-              caregiver sticky notes to test deterministic safety gating without
-              a microphone.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
+            <TactileButton
+              size="md"
               disabled={isLoadingKit !== null || isAnalyzing}
               onClick={() => onLoadSampleKit("elderly_fall")}
-              className="rounded-[100px] bg-off-black px-7 py-3.5 text-[14px] uppercase tracking-[-0.02em] text-parchment transition-opacity hover:opacity-90 disabled:opacity-50"
             >
-              {isLoadingKit === "elderly_fall"
-                ? "Loading Kit..."
-                : "Load Crisis Kit: Elderly Fall"}
-            </button>
-            <button
-              type="button"
+              <span>
+                {isLoadingKit === "elderly_fall"
+                  ? "Loading Kit..."
+                  : "Load Crisis Kit: Elderly Fall"}
+              </span>
+              <ArrowRightIcon aria-hidden="true" size={14} weight="bold" />
+            </TactileButton>
+            <TactileButton
+              size="md"
               disabled={isLoadingKit !== null || isAnalyzing}
               onClick={() => onLoadSampleKit("pediatric_fever")}
-              className="rounded-[100px] border border-off-black bg-transparent px-7 py-3.5 text-[14px] uppercase tracking-[-0.02em] text-off-black transition-colors hover:bg-off-black hover:text-parchment disabled:opacity-50"
             >
-              {isLoadingKit === "pediatric_fever"
-                ? "Loading Kit..."
-                : "Load Crisis Kit: Pediatric Fever"}
-            </button>
+              <span>
+                {isLoadingKit === "pediatric_fever"
+                  ? "Loading Kit..."
+                  : "Load Crisis Kit: Pediatric Fever"}
+              </span>
+              <ArrowRightIcon aria-hidden="true" size={14} weight="bold" />
+            </TactileButton>
           </div>
         </div>
       </div>
 
       {/* Main Intake Card on Parchment */}
       <div className="rounded-[40px] border border-ash bg-parchment p-6 md:p-10">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-ash pb-6">
-          <div>
-            <span className="inline-flex items-center gap-2 text-[12px] uppercase tracking-[-0.033em] text-smoke">
-              <span>[01]</span>
-              <span>STEP ONE • INTAKE WORKSPACE</span>
-            </span>
-            <h2 className="font-editorial mt-2 text-[32px] font-normal tracking-[-0.02em] text-off-black md:text-[40px]">
-              Messy Multimodal Intake
-            </h2>
-            <p className="mt-2 max-w-2xl text-[16px] leading-[1.35] tracking-[-0.025em] text-graphite">
-              Attach up to 6 photos (resized client-side to 1600px), record a
-              voice memo up to 60s, or enter caregiver notes.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onClearSession}
-            className="rounded-[100px] border border-off-black bg-transparent px-6 py-3 text-[14px] uppercase tracking-[-0.02em] text-off-black transition-colors hover:bg-off-black hover:text-parchment"
-          >
-            Clear Session
-          </button>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ash pb-6">
+          <h2 className="font-editorial text-[32px] font-normal tracking-[-0.02em] text-off-black md:text-[40px]">
+            Messy Multimodal Intake
+          </h2>
+          <TactileButton size="sm" onClick={onClearSession}>
+            <span>Clear Session</span>
+          </TactileButton>
         </div>
 
         {/* Photo + Audio Grid */}
@@ -404,13 +386,13 @@ export function IntakeDropzone({
             )}
 
             <div className="mt-6">
-              <button
-                type="button"
+              <TactileButton
+                size="sm"
                 onClick={() => fileInputRef.current?.click()}
-                className="rounded-[100px] border border-off-black bg-transparent px-6 py-3 text-[14px] uppercase tracking-[-0.02em] text-off-black transition-colors hover:bg-off-black hover:text-parchment"
               >
-                Add Photos / Camera →
-              </button>
+                <span>Add Photos / Camera</span>
+                <ArrowRightIcon aria-hidden="true" size={14} weight="bold" />
+              </TactileButton>
             </div>
           </div>
 
@@ -430,21 +412,16 @@ export function IntakeDropzone({
               </h3>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 {!isRecording ? (
-                  <button
-                    type="button"
+                  <TactileButton
+                    size="sm"
                     onClick={() => void startRecording()}
-                    className="rounded-[100px] bg-off-black px-6 py-3 text-[14px] uppercase tracking-[-0.02em] text-parchment transition-opacity hover:opacity-90"
                   >
-                    Record Voice Memo
-                  </button>
+                    <span>Record Voice Memo</span>
+                  </TactileButton>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={stopRecording}
-                    className="rounded-[100px] bg-crimson px-6 py-3 text-[14px] uppercase tracking-[-0.02em] text-parchment"
-                  >
-                    Stop Recording ({recordingSec}s / 60s)
-                  </button>
+                  <TactileButton size="sm" onClick={stopRecording}>
+                    <span>Stop Recording ({recordingSec}s / 60s)</span>
+                  </TactileButton>
                 )}
 
                 <input
@@ -454,13 +431,12 @@ export function IntakeDropzone({
                   className="hidden"
                   onChange={(e) => void handleAudioFile(e.target.files)}
                 />
-                <button
-                  type="button"
+                <TactileButton
+                  size="sm"
                   onClick={() => audioInputRef.current?.click()}
-                  className="rounded-[100px] border border-off-black bg-transparent px-6 py-3 text-[14px] uppercase tracking-[-0.02em] text-off-black transition-colors hover:bg-off-black hover:text-parchment"
                 >
-                  Upload Audio
-                </button>
+                  <span>Upload Audio</span>
+                </TactileButton>
               </div>
 
               {audio && (
@@ -470,13 +446,12 @@ export function IntakeDropzone({
                     src={audio.base64_data}
                     className="h-8 max-w-[220px]"
                   />
-                  <button
-                    type="button"
+                  <TactileButton
+                    size="sm"
                     onClick={() => onAudioChange(null)}
-                    className="text-[12px] uppercase tracking-[-0.033em] text-off-black underline"
                   >
-                    Remove
-                  </button>
+                    <span>Remove</span>
+                  </TactileButton>
                 </div>
               )}
             </div>
@@ -530,24 +505,26 @@ export function IntakeDropzone({
           </div>
         )}
 
-        {/* Single Primary Lake Blue CTA */}
+        {/* Primary Analyze CTA */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-ash pt-6">
           <p className="max-w-xl text-[12px] uppercase leading-[1.4] tracking-[-0.033em] text-smoke">
             PROTOTYPE TRIAGE ASSISTANT • DO NOT UPLOAD GOVERNMENT IDS OR REAL
             PHI • ALL DATA LIVES STRICTLY IN VOLATILE BROWSER MEMORY
           </p>
-          <button
-            type="button"
+          <TactileButton
+            size="md"
             disabled={!hasAnyInput || isAnalyzing}
             onClick={onSubmitLive}
-            className="rounded-[100px] bg-lake-blue px-8 py-4 text-[14px] uppercase tracking-[-0.02em] text-parchment transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:bg-periwinkle-mist disabled:text-graphite"
           >
-            {isAnalyzing
-              ? "Analyzing with Gemini + RxNav ▸"
-              : activeKitTitle
-                ? "Re-run Live Gemini Extraction ▸"
-                : "Analyze & Verify Intake ▸"}
-          </button>
+            <span>
+              {isAnalyzing
+                ? "Analyzing with Gemini + RxNav"
+                : activeKitTitle
+                  ? "Re-run Live Gemini Extraction"
+                  : "Analyze & Verify Intake"}
+            </span>
+            <ArrowRightIcon aria-hidden="true" size={14} weight="bold" />
+          </TactileButton>
         </div>
       </div>
     </section>

@@ -2,6 +2,8 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import QRCode from "qrcode";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { TactileButton } from "@/components/TactileButton";
 import { buildReadableQrSummary } from "@/lib/fhirBuilder";
 import type { TriagePacket } from "@/lib/schemas";
 
@@ -76,10 +78,7 @@ export function FhirQrHandoff({ packet }: FhirQrHandoffProps) {
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
-              [03] STEP THREE • CLINICAL HANDOFF GATE
-            </span>
-            <h2 className="font-editorial mt-2 text-[32px] font-normal tracking-[-0.02em] text-off-black">
+            <h2 className="font-editorial text-[32px] font-normal tracking-[-0.02em] text-off-black">
               ER Triage Card & QR Handoff (Locked)
             </h2>
             <p className="mt-2 text-[16px] leading-[1.35] tracking-[-0.025em] text-graphite">
@@ -88,13 +87,9 @@ export function FhirQrHandoff({ packet }: FhirQrHandoffProps) {
               handoff export.
             </p>
           </div>
-          <button
-            type="button"
-            disabled
-            className="cursor-not-allowed rounded-[100px] bg-periwinkle-mist px-8 py-4 text-[14px] uppercase tracking-[-0.02em] text-graphite"
-          >
-            Export Locked
-          </button>
+          <TactileButton size="md" disabled>
+            <span>Export Locked</span>
+          </TactileButton>
         </div>
       </section>
     );
@@ -116,21 +111,18 @@ export function FhirQrHandoff({ packet }: FhirQrHandoffProps) {
         </div>
 
         <div className="flex flex-wrap gap-3 print:hidden">
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="rounded-[100px] bg-off-black px-7 py-3.5 text-[14px] uppercase tracking-[-0.02em] text-parchment transition-opacity hover:opacity-90"
-          >
-            Download Triage Card PDF
-          </button>
-          <button
-            type="button"
+          <TactileButton size="md" onClick={() => window.print()}>
+            <span>Download Triage Card PDF</span>
+            <ArrowRightIcon aria-hidden="true" size={14} weight="bold" />
+          </TactileButton>
+          <TactileButton
+            size="md"
             disabled={!qrDataUrl}
             onClick={handleDownloadQrPng}
-            className="rounded-[100px] border border-off-black bg-transparent px-6 py-3.5 text-[14px] uppercase tracking-[-0.02em] text-off-black transition-colors hover:bg-off-black hover:text-parchment disabled:opacity-40"
           >
-            Download QR (.png)
-          </button>
+            <span>Download QR (.png)</span>
+            <ArrowRightIcon aria-hidden="true" size={14} weight="bold" />
+          </TactileButton>
         </div>
       </div>
 
@@ -230,14 +222,15 @@ export function FhirQrHandoff({ packet }: FhirQrHandoffProps) {
           <p className="mt-3 text-[12px] uppercase tracking-[-0.033em] text-graphite">
             READABLE CLINICAL SUMMARY • {readableQrPayload.length} CHARS
           </p>
-          <button
-            type="button"
+          <TactileButton
+            size="sm"
             disabled={!qrDataUrl}
             onClick={handleDownloadQrPng}
-            className="mt-4 rounded-[100px] border border-off-black bg-parchment px-5 py-2 text-[12px] uppercase tracking-[-0.033em] text-off-black transition-colors hover:bg-off-black hover:text-parchment disabled:opacity-40 print:hidden"
+            className="mt-4 print:hidden"
           >
-            Save QR PNG
-          </button>
+            <span>Save QR PNG</span>
+            <ArrowRightIcon aria-hidden="true" size={14} weight="bold" />
+          </TactileButton>
         </div>
       </div>
     </section>

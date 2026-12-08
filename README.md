@@ -2,6 +2,12 @@
 
 #### Deployed link: [https://triage-bridge-7eyq.vercel.app/](https://triage-bridge-7eyq.vercel.app/)
 
+## The Problem
+- **Chaotic intake under stress:** Patients and caregivers arriving at an ER rarely carry clean digital records—they bring a bag of partially peeled pill bottles, crumpled discharge papers, and handwritten sticky notes while panicking. **How TriageBridge mitigates it:** Accepts simultaneous messy photos, voice memos, and notes in a single dropzone and reconciles them into a structured triage summary in seconds.
+- **High-friction verbal & multilingual handoffs:** Elderly, dizzy, unconscious, or non-native-speaking patients struggle to recall exact milligram strengths, frequencies, and last-taken timestamps, costing triage nurses 10–20 critical minutes. **How TriageBridge mitigates it:** Translates multilingual voice memos and foreign packaging into English clinical terms while citing exact image/audio `source_ref` evidence and flagging ambiguous or conflicting fields for 1-tap human confirmation.
+- **Dangerous medication blindness:** Unreconciled medications and unreported allergies cause preventable adverse drug events, duplicate dosing, or contraindicated ER orders (e.g., NSAIDs for a patient taking Warfarin, or Amoxicillin for a Penicillin-allergic patient). **How TriageBridge mitigates it:** Runs every extracted drug deterministically through NIH RxNav (with a `3000ms` timeout and an offline top-50 emergency fallback ruleset) to surface high-contrast `CRITICAL` interaction and allergy alerts.
+- **Rigid clinical systems & privacy risk:** Hospital intake workflows require structured data that stressed families cannot manually format, while cloud health apps create PHI storage liability. **How TriageBridge mitigates it:** Outputs a printable ER Triage Card, an offline-scannable human-readable QR code, and HL7 FHIR R4 data using strictly ephemeral in-memory processing with zero database or `localStorage` persistence.
+
 ## Why TriageBridge?
 - **Multimodal Intake:** Simultaneous photos (client-side resized to max `1600px`), voice memo (`<= 60s`), and caregiver notes, plus 1-click **Sample Crisis Kits** for offline/no-mic demos.
 - **Perception vs. Clinical Safety Separation:** `gemini-3.5-flash-lite` extracts and cites `source_ref` evidence with strict `responseSchema`; deterministic TypeScript (`src/lib/rxnav.ts`, `src/lib/safetyGate.ts`) normalizes RxCUIs (`3000ms` timeout + `data/interactions_fallback.json`) and enforces confidence/conflict sign-off locks (`< 0.75` -> `NEEDS_CONFIRM`).

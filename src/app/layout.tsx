@@ -1,17 +1,28 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const diatypeMonoSubstitute = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const diatypeMonoSubstitute = localFont({
+  src: [
+    {
+      path: "./fonts/jetbrains-mono-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/jetbrains-mono-500.woff2",
+      weight: "500",
+      style: "normal",
+    },
+  ],
   variable: "--font-mono-loaded",
   display: "swap",
 });
 
-const untitledSerifSubstitute = Newsreader({
-  subsets: ["latin"],
-  weight: ["400"],
+const untitledSerifSubstitute = localFont({
+  src: "./fonts/newsreader-400.woff2",
+  weight: "400",
+  style: "normal",
   variable: "--font-serif-loaded",
   display: "swap",
 });

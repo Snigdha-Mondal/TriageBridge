@@ -23,6 +23,8 @@
   - Switched QR payload to `buildReadableQrSummary(packet)` (plain-text clinical summary without raw JSON) with Product Owner approval, and added direct **Download QR (.png)** / **Save QR PNG** download controls.
   - Removed raw FHIR JSON copy/download/viewer buttons from `FhirQrHandoff.tsx` for clinician simplicity (`fhirBuilder.ts` remains intact and unit-tested) and moved `PipelineDiagram` directly after the Hero in `src/app/page.tsx`.
   - Updated `tests/unit/fhirBuilder.test.ts`, `AGENTS.md`, `docs/specs/data-and-schemas.md`, and `docs/specs/ui-design.md`.
+- **2026-12-08 (Vercel Build Font Fix):**
+  - Switched `src/app/layout.tsx` from `next/font/google` to `next/font/local` with self-hosted Latin WOFF2 files in `src/app/fonts/` (`jetbrains-mono-400.woff2`, `jetbrains-mono-500.woff2`, `newsreader-400.woff2`), eliminating the `next/font/google` build-time regex crash (`TypeError: Cannot read properties of null (reading '1')`) on Vercel.
   - **Observed verification:**
     - `npm run typecheck`: passed (`exit 0`).
     - `npm test`: `7` test files, `23` tests passed (including 30-fixture deterministic benchmark: `100%` critical recall, `0%` false-confidence rate, `100%` FHIR validity).

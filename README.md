@@ -1,20 +1,14 @@
 # TriageBridge
 
-#### Deployed link: [https://triage-bridge-7eyq.vercel.app/](https://triage-bridge-7eyq.vercel.app/)
+#### Live URL: [https://triagebridge-1083435956251.us-central1.run.app](https://triagebridge-1083435956251.us-central1.run.app)
 
 ## The Problem
-- **Chaotic intake under stress:** Patients and caregivers arriving at an ER rarely carry clean digital records—they bring a bag of partially peeled pill bottles, crumpled discharge papers, and handwritten sticky notes while panicking.
-- **High-friction verbal & multilingual handoffs:** Elderly, dizzy, unconscious, or non-native-speaking patients struggle to recall exact milligram strengths, frequencies, and last-taken timestamps, costing triage nurses 10–20 critical minutes. 
-- **Dangerous medication blindness:** Unreconciled medications and unreported allergies cause preventable adverse drug events, duplicate dosing, or contraindicated ER orders (e.g., NSAIDs for a patient taking Warfarin, or Amoxicillin for a Penicillin-allergic patient). 
-- **Rigid clinical systems & privacy risk:** Hospital intake workflows require structured data that stressed families cannot manually format, while cloud health apps create PHI storage liability. 
+- Patients and caregivers arriving at an ER during an emergency rarely carry clean digital records—they bring a bag of partially peeled pill bottles, crumpled discharge papers, and handwritten sticky notes while panicking.
+- Elderly, dizzy, unconscious, or non-native-speaking patients struggle to recall exact milligram strengths, frequencies, and last-taken timestamps, costing triage nurses 10–20 critical minutes. 
+- Unreconciled medications and unreported allergies cause preventable adverse drug events, duplicate dosing, or contraindicated ER orders. 
+- Hospital intake workflows require structured data that stressed families cannot manually format, while cloud health apps create PHI storage liability. 
 
-## Why TriageBridge?
-- **Multimodal Intake:** Simultaneous photos (client-side resized to max `1600px`), voice memo (`<= 60s`), and caregiver notes, plus 1-click **Sample Crisis Kits** for offline/no-mic demos.
-- **Perception vs. Clinical Safety Separation:** `gemini-3.5-flash-lite` extracts and cites `source_ref` evidence with strict `responseSchema`; deterministic TypeScript (`src/lib/rxnav.ts`, `src/lib/safetyGate.ts`) normalizes RxCUIs (`3000ms` timeout + `data/interactions_fallback.json`) and enforces confidence/conflict sign-off locks (`< 0.75` -> `NEEDS_CONFIRM`).
-- **Clinical Interoperability:** Generates standard HL7 FHIR R4 `Bundle` JSON (`Patient`, `Condition`, `AllergyIntolerance`, `MedicationStatement`, `DetectedIssue`) and an offline-scannable QR code once human sign-off is complete.
-- **Ephemeral Zero-PHI Architecture:** No database, no `localStorage` PHI, no third-party telemetry, and anonymized request-ID/latency-only server logs.
-
-  **Hence, the output is a structured document containing details about patient's medications and allergies which saves medical workers precious time.**
+Hence, I built TriageBridge. It turns a panicked voice memo and a messy bag of pill bottles into a verified, interaction-checked ER triage report in under 5 seconds that saves medcial workers a lot of time to save the patient.
 
 ## Chosen Vertical
 **Emergency Healthcare & Clinical Triage (Medication Reconciliation)** — specifically bridging chaotic, high-stress emergency department (ED) intake for caregivers, ER triage nurses, and paramedics/community health workers. Families often arrive with a bag of pill bottles, crumpled discharge summaries, handwritten notes, and panicked multilingual explanations, while hospital intake desks require structured, interaction-checked records in minutes.
@@ -31,11 +25,11 @@ TriageBridge strictly separates **AI multimodal perception** from **deterministi
 
 ## How the Solution Works
 TriageBridge runs as a single-screen, three-stage workflow (`src/app/page.tsx`, never a chatbot):
-1. **Stage 1 — Messy Multimodal Intake (`src/components/IntakeDropzone.tsx`):** The user uploads/captures up to 6 photos (resized client-side via `<canvas>` to `1600px` max edge), records or uploads up to 60s of audio, and adds optional notes—or clicks a 1-click **Sample Crisis Kit** (`GET /api/sample-kits`).
-2. **Stage 2 — Extraction, Deterministic Safety Gate & Verification (`POST /api/triage`, `src/components/InteractionBanner.tsx`, `src/components/VerificationBoard.tsx`):**
+1. **Stage 1 — Messy Multimodal Intake:** The user uploads/captures up to 6 photos, records or uploads up to 60s of audio, and adds optional notes—or clicks a 1-click **Sample Crisis Kit**.
+2. **Stage 2 — Extraction, Deterministic Safety Gate & Verification:**
    - `src/app/api/triage/route.ts` enforces payload guardrails (`<= 15 MB`, valid MIME types, non-empty media), calls `extractWithGemini`, validates with `Zod` (`src/lib/schemas.ts`), and runs `runSafetyGate`.
    - High-contrast red `CRITICAL INTERACTION ALERT` banners appear at the top; medications and allergies render color-coded (`VERIFIED`, `NEEDS_CONFIRM`, `CONFLICT`, `CRITICAL_ALERT`) with clickable `Source:` modals and inline edit/confirm controls.
-3. **Stage 3 — Interoperable Clinical Handoff (`src/lib/fhirBuilder.ts`, `src/components/FhirQrHandoff.tsx`):** Once all amber/conflict items are confirmed (`requires_signoff === false`), TriageBridge unlocks a printable ER Triage Card, a standard HL7 FHIR R4 `Bundle` (`Patient`, `Condition`, `AllergyIntolerance`, `MedicationStatement`, `DetectedIssue`), and an offline-scannable QR code encoding the minified summary.
+3. **Stage 3 — Interoperable Clinical Handoff:** Once all amber/conflict items are confirmed, TriageBridge unlocks a printable report containing all medications he has taken and allergies that might have caused his condition, along with an offline-scannable QR code encoding the minified summary.
 
 ## Assumptions Made
 - **Clinical Decision Support Boundary:** TriageBridge is a structured intake and medication-reconciliation assistant, not a diagnostic or prescribing tool; a licensed clinician or caregiver must review and confirm flagged items before medical action.

@@ -30,6 +30,11 @@
   - Updated hero headline to `TriageBridge` and subhead to `Messy reality, verified for emergency triage.`; updated FAQ heading to `Frequently Asked Questions`.
   - Added `@phosphor-icons/react` and `src/components/TactileButton.tsx`, replacing all site buttons across `page.tsx`, `IntakeDropzone.tsx`, `VerificationBoard.tsx`, and `FhirQrHandoff.tsx`.
   - Synced `docs/specs/ui-design.md`.
+- **2026-12-08 (Cloud Run Container Prep & Deployment):**
+  - Updated `Dockerfile` to explicitly `COPY --from=builder /app/data ./data` so `data/sample_kits/` and `data/interactions_fallback.json` are included in the Next.js `output: "standalone"` runner image (`next.config.ts` `output: "standalone"`, `.dockerignore` excluding `.env*`).
+  - Enabled `run.googleapis.com`, `cloudbuild.googleapis.com`, and `artifactregistry.googleapis.com` on billed project `project-6bf2c42f-00a4-40d5-872` (`snigdhapop18@gmail.com`) and granted Cloud Build/Storage/Artifact Registry/Logging roles to `1083435956251-compute@developer.gserviceaccount.com`.
+  - Deployed `triagebridge` (`revision triagebridge-00001-x5c`) to `us-central1` at `https://triagebridge-1083435956251.us-central1.run.app` with `GEMINI_API_KEY` injected via ephemeral `--env-vars-file`.
+  - **Observed verification:** `GET /` returned `200`, `GET /api/health` returned `{"status":"ok","gemini_configured":true,"fallback_rules_loaded":true}`, `GET /api/sample-kits?kit=elderly_fall` returned `KIT_IMAGES=3` / `CRITICAL`, and live `POST /api/triage` returned `LIVE_TRIAGE_URGENCY=CRITICAL` with `1` deterministic alert.
   - **Observed verification:**
     - `npm run typecheck`: passed (`exit 0`).
     - `npm test`: `7` test files, `23` tests passed (including 30-fixture deterministic benchmark: `100%` critical recall, `0%` false-confidence rate, `100%` FHIR validity).

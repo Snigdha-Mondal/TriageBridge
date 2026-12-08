@@ -1,5 +1,7 @@
 # TriageBridge
 
+#### Deployed link: (https://triage-bridge-7eyq.vercel.app/)[https://triage-bridge-7eyq.vercel.app/]
+
 > Turn messy pill bottles, crumpled discharge summaries, handwritten caregiver notes, and multilingual voice memos into verified ER triage cards, deterministic interaction alerts, HL7 FHIR R4 payloads, and offline-scannable QR codes—with zero server-side PHI persistence.
 
 ## Why TriageBridge?

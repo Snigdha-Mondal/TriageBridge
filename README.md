@@ -2,8 +2,6 @@
 
 #### Deployed link: [https://triage-bridge-7eyq.vercel.app/](https://triage-bridge-7eyq.vercel.app/)
 
-> Turn messy pill bottles, crumpled discharge summaries, handwritten caregiver notes, and multilingual voice memos into verified ER triage cards, deterministic interaction alerts, HL7 FHIR R4 payloads, and offline-scannable QR codes—with zero server-side PHI persistence.
-
 ## Why TriageBridge?
 - **Multimodal Intake:** Simultaneous photos (client-side resized to max `1600px`), voice memo (`<= 60s`), and caregiver notes, plus 1-click **Sample Crisis Kits** for offline/no-mic demos.
 - **Perception vs. Clinical Safety Separation:** `gemini-3.5-flash-lite` extracts and cites `source_ref` evidence with strict `responseSchema`; deterministic TypeScript (`src/lib/rxnav.ts`, `src/lib/safetyGate.ts`) normalizes RxCUIs (`3000ms` timeout + `data/interactions_fallback.json`) and enforces confidence/conflict sign-off locks (`< 0.75` -> `NEEDS_CONFIRM`).

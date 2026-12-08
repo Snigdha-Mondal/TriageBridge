@@ -7,7 +7,9 @@ interface VerificationBoardProps {
   packet: TriagePacket;
   onConfirmMedication: (
     medId: string,
-    updates?: Partial<Pick<VerifiedMedication, "dosage" | "frequency" | "last_taken">>
+    updates?: Partial<
+      Pick<VerifiedMedication, "dosage" | "frequency" | "last_taken">
+    >
   ) => void;
   onConfirmAllergy: (index: number) => void;
   onResolveConflict: (index: number) => void;
@@ -16,26 +18,26 @@ interface VerificationBoardProps {
 
 const STATUS_STYLES: Record<
   VerifiedMedication["status"],
-  { border: string; badge: string; label: string }
+  { card: string; badge: string; label: string }
 > = {
   VERIFIED: {
-    border: "border-emerald-300 bg-emerald-50/40",
-    badge: "bg-emerald-100 text-emerald-900",
+    card: "border-ash bg-parchment",
+    badge: "border-off-black/30 bg-mint text-off-black",
     label: "VERIFIED",
   },
   NEEDS_CONFIRM: {
-    border: "border-amber-400 bg-amber-50/70",
-    badge: "bg-amber-200 text-amber-950",
+    card: "border-off-black/40 bg-gold/35",
+    badge: "border-off-black/30 bg-gold text-off-black",
     label: "NEEDS CONFIRM",
   },
   CONFLICT: {
-    border: "border-orange-500 bg-orange-50/70",
-    badge: "bg-orange-200 text-orange-950",
+    card: "border-crimson bg-coral/25",
+    badge: "border-off-black/30 bg-coral text-off-black",
     label: "CONFLICT",
   },
   CRITICAL_ALERT: {
-    border: "border-red-500 bg-red-50/60",
-    badge: "bg-red-200 text-red-950",
+    card: "border-crimson bg-coral/30",
+    badge: "border-crimson bg-crimson text-parchment",
     label: "CRITICAL ALERT",
   },
 };
@@ -82,73 +84,76 @@ export function VerificationBoard({
 
   return (
     <section
+      id="verification"
       aria-label="Clinical Verification Board"
-      className="space-y-5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+      className="space-y-8 rounded-[40px] border border-ash bg-parchment p-6 md:p-10"
     >
       {/* Header & Urgency */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-ash pb-6">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900">
-            2. Human-in-the-Loop Verification Board
+          <span className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
+            [02] STEP TWO • HUMAN-IN-THE-LOOP SIGN-OFF • PACKET{" "}
+            {packet.packet_id}
+          </span>
+          <h2 className="font-editorial mt-2 text-[32px] font-normal tracking-[-0.02em] text-off-black md:text-[40px]">
+            Clinical Verification Board
           </h2>
-          <p className="text-sm text-slate-600">
-            Packet <span className="font-mono">{packet.packet_id}</span> •
-            Confirm amber items or conflicts before unlocking clinical handoff.
+          <p className="mt-2 text-[16px] leading-[1.35] tracking-[-0.025em] text-graphite">
+            Confirm amber fields and resolve cross-source conflicts before
+            unlocking HL7 FHIR R4 & QR export.
           </p>
         </div>
         <span
-          className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${
+          className={`rounded-full px-5 py-2 text-[12px] font-medium uppercase tracking-[-0.033em] ${
             packet.triage_urgency === "CRITICAL"
-              ? "bg-red-700 text-white"
-              : packet.triage_urgency === "HIGH"
-                ? "bg-orange-600 text-white"
-                : "bg-slate-800 text-white"
+              ? "bg-crimson text-parchment"
+              : "bg-off-black text-parchment"
           }`}
         >
-          Urgency: {packet.triage_urgency}
+          URGENCY: {packet.triage_urgency}
         </span>
       </div>
 
       {/* Chief Complaint */}
-      <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Chief Complaint
+      <div className="rounded-[32px] border border-ash bg-parchment p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
+            CHIEF COMPLAINT
           </span>
           <button
             type="button"
             onClick={() => onInspectSourceRef(packet.chief_complaint.source_ref)}
-            className="rounded bg-white px-2 py-0.5 text-xs font-medium text-blue-700 ring-1 ring-slate-200 hover:bg-blue-50"
+            className="rounded-full border border-ash bg-parchment px-4 py-1 text-[12px] uppercase tracking-[-0.033em] text-off-black transition-colors hover:border-off-black"
           >
-            Source: {packet.chief_complaint.source_ref}
+            Source: {packet.chief_complaint.source_ref} →
           </button>
         </div>
-        <p className="mt-1 text-base font-medium text-slate-900">
+        <p className="font-editorial mt-3 text-[24px] font-normal tracking-[-0.02em] text-off-black">
           {packet.chief_complaint.summary}
         </p>
       </div>
 
       {/* Cross-Document Conflicts */}
       {packet.conflicts.length > 0 && (
-        <div className="space-y-2.5">
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-orange-900">
-            Document & Caregiver Conflicts ({unresolvedConflicts} unresolved)
+        <div className="space-y-4">
+          <h3 className="text-[12px] uppercase tracking-[-0.033em] text-off-black">
+            DOCUMENT & CAREGIVER CONFLICTS ({unresolvedConflicts} UNRESOLVED)
           </h3>
           {packet.conflicts.map((conflict, idx) => (
             <div
               key={`${conflict.field}-${idx}`}
-              className={`rounded-lg border-2 p-3.5 ${
+              className={`rounded-[32px] border p-6 ${
                 conflict.requires_human_confirmation
-                  ? "border-orange-500 bg-orange-50"
-                  : "border-emerald-300 bg-emerald-50/40"
+                  ? "border-crimson bg-coral/25"
+                  : "border-ash bg-mint/35"
               }`}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <span className="text-sm font-bold text-slate-900">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="max-w-2xl">
+                  <h4 className="font-editorial text-[24px] font-normal tracking-[-0.02em] text-off-black">
                     {conflict.field}
-                  </span>
-                  <p className="mt-1 text-sm text-slate-800">
+                  </h4>
+                  <p className="mt-2 text-[16px] leading-[1.35] tracking-[-0.025em] text-graphite">
                     {conflict.description}
                   </p>
                 </div>
@@ -156,12 +161,12 @@ export function VerificationBoard({
                   <button
                     type="button"
                     onClick={() => onResolveConflict(idx)}
-                    className="rounded-lg bg-orange-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-orange-800"
+                    className="rounded-[100px] bg-off-black px-7 py-3.5 text-[14px] uppercase tracking-[-0.02em] text-parchment transition-opacity hover:opacity-90"
                   >
                     Confirm Active Truth
                   </button>
                 ) : (
-                  <span className="rounded bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-900">
+                  <span className="rounded-full border border-off-black/30 bg-mint px-4 py-1.5 text-[12px] uppercase tracking-[-0.033em] text-off-black">
                     RESOLVED
                   </span>
                 )}
@@ -172,47 +177,51 @@ export function VerificationBoard({
       )}
 
       {/* Allergies */}
-      <div className="space-y-2">
-        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-700">
-          Allergies ({packet.allergies.length})
+      <div className="space-y-4">
+        <h3 className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
+          ALLERGIES ({packet.allergies.length})
         </h3>
         {packet.allergies.length === 0 ? (
-          <p className="text-sm text-slate-500">No allergies reported in intake.</p>
+          <p className="text-[16px] text-graphite">
+            No allergies reported in intake.
+          </p>
         ) : (
-          <div className="grid gap-2.5 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             {packet.allergies.map((allergy, idx) => {
               const style = STATUS_STYLES[allergy.status];
               return (
                 <div
                   key={`${allergy.substance}-${idx}`}
-                  className={`rounded-lg border p-3 ${style.border}`}
+                  className={`rounded-[32px] border p-6 ${style.card}`}
                 >
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="font-semibold text-slate-900">
+                      <p className="font-editorial text-[24px] font-normal tracking-[-0.02em] text-off-black">
                         {allergy.substance}
                       </p>
-                      <p className="text-xs text-slate-700">
+                      <p className="mt-1 text-[14px] text-graphite">
                         Reaction: {allergy.reaction}
                       </p>
                     </div>
-                    <span className={`rounded px-2 py-0.5 text-[11px] font-bold ${style.badge}`}>
+                    <span
+                      className={`rounded-full border px-3.5 py-1 text-[12px] uppercase tracking-[-0.033em] ${style.badge}`}
+                    >
                       {style.label}
                     </span>
                   </div>
-                  <div className="mt-2 flex items-center justify-between gap-2">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-ash/70 pt-4">
                     <button
                       type="button"
                       onClick={() => onInspectSourceRef(allergy.source_ref)}
-                      className="text-xs font-medium text-blue-700 hover:underline"
+                      className="text-[12px] uppercase tracking-[-0.033em] text-off-black underline underline-offset-4"
                     >
-                      Source: {allergy.source_ref}
+                      Source: {allergy.source_ref} →
                     </button>
                     {allergy.status === "NEEDS_CONFIRM" && (
                       <button
                         type="button"
                         onClick={() => onConfirmAllergy(idx)}
-                        className="rounded bg-amber-700 px-2.5 py-1 text-xs font-semibold text-white hover:bg-amber-800"
+                        className="rounded-[100px] bg-off-black px-5 py-2 text-[12px] uppercase tracking-[-0.033em] text-parchment"
                       >
                         Confirm
                       </button>
@@ -226,11 +235,11 @@ export function VerificationBoard({
       </div>
 
       {/* Medications */}
-      <div className="space-y-2.5">
-        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-700">
-          Reconciled Medications ({packet.medications.length})
+      <div className="space-y-4">
+        <h3 className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
+          RECONCILED MEDICATIONS ({packet.medications.length})
         </h3>
-        <div className="space-y-3">
+        <div className="space-y-4">
           {packet.medications.map((med) => {
             const style = STATUS_STYLES[med.status];
             const isEditing = editingMedId === med.id;
@@ -240,102 +249,108 @@ export function VerificationBoard({
             return (
               <div
                 key={med.id}
-                className={`rounded-lg border p-4 ${style.border}`}
+                className={`rounded-[32px] border p-6 md:p-8 ${style.card}`}
               >
-                <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-base font-bold text-slate-900">
+                    <div className="flex flex-wrap items-baseline gap-3">
+                      <span className="font-editorial text-[24px] font-normal tracking-[-0.02em] text-off-black">
                         {med.raw_name}
                       </span>
-                      <span className="text-sm text-slate-600">
+                      <span className="text-[14px] uppercase tracking-[-0.02em] text-graphite">
                         ({med.generic_name})
                       </span>
-                      <span className="rounded bg-white px-2 py-0.5 font-mono text-xs text-slate-700 ring-1 ring-slate-200">
-                        {med.rxcui ? `RxCUI ${med.rxcui}` : "RxCUI Unmatched"}
+                      <span className="rounded-full border border-ash bg-parchment px-3.5 py-1 text-[12px] uppercase tracking-[-0.033em] text-off-black">
+                        {med.rxcui ? `RXCUI ${med.rxcui}` : "RXCUI UNMATCHED"}
                       </span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-medium text-slate-600">
-                      Conf {(med.confidence * 100).toFixed(0)}%
+                  <div className="flex items-center gap-3">
+                    <span className="text-[12px] uppercase tracking-[-0.033em] text-graphite">
+                      CONF {(med.confidence * 100).toFixed(0)}%
                     </span>
-                    <span className={`rounded px-2 py-0.5 text-xs font-bold ${style.badge}`}>
+                    <span
+                      className={`rounded-full border px-3.5 py-1 text-[12px] uppercase tracking-[-0.033em] ${style.badge}`}
+                    >
                       {style.label}
                     </span>
                   </div>
                 </div>
 
                 {!isEditing ? (
-                  <div className="mt-2.5 grid gap-2 text-sm text-slate-800 sm:grid-cols-3">
+                  <div className="mt-5 grid gap-4 border-t border-ash/70 pt-5 text-[14px] text-off-black sm:grid-cols-3">
                     <div>
-                      <span className="text-xs font-medium text-slate-500">
-                        Dosage:
-                      </span>{" "}
-                      <span className="font-semibold">{med.dosage}</span>
+                      <span className="block text-[12px] uppercase tracking-[-0.033em] text-smoke">
+                        DOSAGE
+                      </span>
+                      <span className="mt-1 block text-[16px]">
+                        {med.dosage}
+                      </span>
                     </div>
                     <div>
-                      <span className="text-xs font-medium text-slate-500">
-                        Frequency:
-                      </span>{" "}
-                      <span className="font-semibold">
+                      <span className="block text-[12px] uppercase tracking-[-0.033em] text-smoke">
+                        FREQUENCY
+                      </span>
+                      <span className="mt-1 block text-[16px]">
                         {med.frequency ?? "Missing — confirm"}
                       </span>
                     </div>
                     <div>
-                      <span className="text-xs font-medium text-slate-500">
-                        Last Taken:
-                      </span>{" "}
-                      <span>{med.last_taken}</span>
+                      <span className="block text-[12px] uppercase tracking-[-0.033em] text-smoke">
+                        LAST TAKEN
+                      </span>
+                      <span className="mt-1 block text-[16px]">
+                        {med.last_taken}
+                      </span>
                     </div>
                   </div>
                 ) : (
-                  <div className="mt-3 grid gap-2 rounded-md border border-slate-200 bg-white p-3 sm:grid-cols-3">
-                    <label className="text-xs font-medium text-slate-700">
+                  <div className="mt-5 grid gap-4 rounded-[24px] border border-ash bg-parchment p-5 sm:grid-cols-3">
+                    <label className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
                       Dosage
                       <input
                         type="text"
                         value={draftDosage}
                         onChange={(e) => setDraftDosage(e.target.value)}
-                        className="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-sm"
+                        className="mt-1.5 w-full rounded-full border border-ash bg-parchment px-4 py-2 text-[14px] text-off-black focus:border-off-black focus:outline-none"
                       />
                     </label>
-                    <label className="text-xs font-medium text-slate-700">
+                    <label className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
                       Frequency
                       <input
                         type="text"
                         value={draftFrequency}
                         onChange={(e) => setDraftFrequency(e.target.value)}
-                        className="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-sm"
+                        className="mt-1.5 w-full rounded-full border border-ash bg-parchment px-4 py-2 text-[14px] text-off-black focus:border-off-black focus:outline-none"
                       />
                     </label>
-                    <label className="text-xs font-medium text-slate-700">
+                    <label className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
                       Last Taken
                       <input
                         type="text"
                         value={draftLastTaken}
                         onChange={(e) => setDraftLastTaken(e.target.value)}
-                        className="mt-1 w-full rounded border border-slate-300 px-2 py-1 text-sm"
+                        className="mt-1.5 w-full rounded-full border border-ash bg-parchment px-4 py-2 text-[14px] text-off-black focus:border-off-black focus:outline-none"
                       />
                     </label>
                   </div>
                 )}
 
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-2">
                   <button
                     type="button"
                     onClick={() => onInspectSourceRef(med.source_ref)}
-                    className="rounded bg-white px-2.5 py-1 text-xs font-medium text-blue-700 ring-1 ring-slate-200 hover:bg-blue-50"
+                    className="rounded-full border border-ash bg-parchment px-4 py-1.5 text-[12px] uppercase tracking-[-0.033em] text-off-black transition-colors hover:border-off-black"
                   >
-                    Source: {med.source_ref}
+                    Source: {med.source_ref} →
                   </button>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-3">
                     {!isEditing ? (
                       <button
                         type="button"
                         onClick={() => beginEdit(med)}
-                        className="rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                        className="rounded-[100px] border border-off-black bg-transparent px-5 py-2 text-[12px] uppercase tracking-[-0.033em] text-off-black transition-colors hover:bg-off-black hover:text-parchment"
                       >
                         Edit
                       </button>
@@ -343,7 +358,7 @@ export function VerificationBoard({
                       <button
                         type="button"
                         onClick={() => saveAndConfirm(med.id)}
-                        className="rounded bg-emerald-700 px-3 py-1 text-xs font-semibold text-white hover:bg-emerald-800"
+                        className="rounded-[100px] bg-off-black px-6 py-2.5 text-[12px] uppercase tracking-[-0.033em] text-parchment"
                       >
                         Save & Confirm
                       </button>
@@ -353,7 +368,7 @@ export function VerificationBoard({
                       <button
                         type="button"
                         onClick={() => onConfirmMedication(med.id)}
-                        className="rounded bg-amber-700 px-3 py-1 text-xs font-semibold text-white hover:bg-amber-800"
+                        className="rounded-[100px] bg-off-black px-6 py-2.5 text-[12px] uppercase tracking-[-0.033em] text-parchment"
                       >
                         Confirm
                       </button>
@@ -368,22 +383,23 @@ export function VerificationBoard({
 
       {/* Verification Summary */}
       <div
-        className={`rounded-lg border px-4 py-3 text-xs ${
+        className={`rounded-[24px] border px-6 py-4 text-[14px] leading-[1.35] ${
           packet.requires_signoff || totalUnresolved > 0
-            ? "border-amber-300 bg-amber-50 text-amber-950"
-            : "border-emerald-300 bg-emerald-50 text-emerald-950"
+            ? "border-off-black/30 bg-gold/40 text-off-black"
+            : "border-off-black/30 bg-mint/45 text-off-black"
         }`}
       >
         {packet.requires_signoff || totalUnresolved > 0 ? (
           <span>
-            <strong>Sign-off required:</strong> {totalUnresolved} unresolved item
-            {totalUnresolved === 1 ? "" : "s"} must be confirmed before HL7 FHIR
-            R4 & QR export unlocks below.
+            <span className="font-medium uppercase">Sign-off required:</span>{" "}
+            {totalUnresolved} unresolved item{totalUnresolved === 1 ? "" : "s"}{" "}
+            must be confirmed before ER Triage Card & QR export unlocks below.
           </span>
         ) : (
           <span>
-            <strong>Sign-off complete:</strong> All extracted medications,
-            allergies, and conflicts have been confirmed.
+            <span className="font-medium uppercase">Sign-off complete:</span>{" "}
+            All extracted medications, allergies, and conflicts have been
+            confirmed.
           </span>
         )}
       </div>

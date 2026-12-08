@@ -27,7 +27,7 @@
 - **Multimodal Extraction Model:** `@google/genai` using `gemini-3.5-flash-lite` with strict `responseSchema` structured JSON output and mandatory `source_ref` citations.
 - **Clinical Verification & Offline Fallback:** NIH RxNav REST API with a hard `3000ms` `AbortController` timeout falling back deterministically to `data/interactions_fallback.json`.
 - **Human-in-the-Loop Safety Gate:** `effective_confidence < 0.75` or any document conflict sets `NEEDS_CONFIRM` / `CONFLICT` and locks final QR/FHIR export until explicitly confirmed by a human.
-- **Interoperability Format:** Standard HL7 FHIR R4 `Bundle` JSON + minified JSON QR code (no live Epic/Cerner EHR integration in MVP).
+- **Interoperability Format:** Standard HL7 FHIR R4 `Bundle` JSON + offline-scannable human-readable ER Triage summary QR code (no live Epic/Cerner EHR integration in MVP).
 - **Privacy & Storage:** Ephemeral in-memory processing only. Zero database, zero `localStorage` PHI, zero third-party analytics/telemetry.
 - **UI Pattern:** Single-screen intake -> verification board -> handoff card workflow (never a chat interface), with 1-click synthetic Sample Crisis Kits for offline/no-mic demos.
 - **Autonomy Mode:** Phase-by-phase (build one backlog phase, verify its exit criteria, pause for user sign-off).

@@ -2,10 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import QRCode from "qrcode";
-import {
-  buildCompactQrPayload,
-  buildFhirBundle,
-} from "@/lib/fhirBuilder";
+import { buildReadableQrSummary } from "@/lib/fhirBuilder";
 import type { TriagePacket } from "@/lib/schemas";
 
 interface FhirQrHandoffProps {
@@ -14,8 +11,6 @@ interface FhirQrHandoffProps {
 
 export function FhirQrHandoff({ packet }: FhirQrHandoffProps) {
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
-  const [copiedFhir, setCopiedFhir] = useState(false);
-  const [showFhirJson, setShowFhirJson] = useState(false);
 
   const unresolvedCount = useMemo(() => {
     const meds = packet.medications.filter(
@@ -32,27 +27,26 @@ export function FhirQrHandoff({ packet }: FhirQrHandoffProps) {
 
   const isLocked = packet.requires_signoff || unresolvedCount > 0;
 
-  const fhirBundle = useMemo(
-    () => (isLocked ? null : buildFhirBundle(packet)),
-    [isLocked, packet]
-  );
-
-  const compactQrPayload = useMemo(
-    () => (isLocked ? "" : buildCompactQrPayload(packet)),
+  const readableQrPayload = useMemo(
+    () => (isLocked ? "" : buildReadableQrSummary(packet)),
     [isLocked, packet]
   );
 
   useEffect(() => {
     let active = true;
-    if (isLocked || !compactQrPayload) {
+    if (isLocked || !readableQrPayload) {
       setQrDataUrl(null);
       return;
     }
 
-    QRCode.toDataURL(compactQrPayload, {
+    QRCode.toDataURL(readableQrPayload, {
       errorCorrectionLevel: "M",
       margin: 2,
-      width: 240,
+      width: 280,
+      color: {
+        dark: "#242424",
+        light: "#f6f3f1",
+      },
     })
       .then((url) => {
         if (active) setQrDataUrl(url);
@@ -64,50 +58,40 @@ export function FhirQrHandoff({ packet }: FhirQrHandoffProps) {
     return () => {
       active = false;
     };
-  }, [isLocked, compactQrPayload]);
+  }, [isLocked, readableQrPayload]);
 
-  async function handleCopyFhir() {
-    if (!fhirBundle) return;
-    await navigator.clipboard.writeText(JSON.stringify(fhirBundle, null, 2));
-    setCopiedFhir(true);
-    setTimeout(() => setCopiedFhir(false), 2000);
-  }
-
-  function handleDownloadFhir() {
-    if (!fhirBundle) return;
-    const blob = new Blob([JSON.stringify(fhirBundle, null, 2)], {
-      type: "application/fhir+json",
-    });
-    const url = URL.createObjectURL(blob);
+  function handleDownloadQrPng() {
+    if (!qrDataUrl) return;
     const a = document.createElement("a");
-    a.href = url;
-    a.download = `triagebridge-${packet.packet_id}-fhir-r4.json`;
+    a.href = qrDataUrl;
+    a.download = `triagebridge-${packet.packet_id}-qr.png`;
     a.click();
-    URL.revokeObjectURL(url);
   }
 
   if (isLocked) {
     return (
       <section
         aria-label="Clinical Handoff Locked"
-        className="rounded-xl border-2 border-amber-400 bg-amber-50 p-5 text-amber-950 shadow-sm"
+        className="rounded-[40px] border border-ash bg-gold/30 p-6 text-off-black md:p-10 print:hidden"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg font-semibold">
-              3. HL7 FHIR R4 & QR Handoff (Locked)
+            <span className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
+              [03] STEP THREE • CLINICAL HANDOFF GATE
+            </span>
+            <h2 className="font-editorial mt-2 text-[32px] font-normal tracking-[-0.02em] text-off-black">
+              ER Triage Card & QR Handoff (Locked)
             </h2>
-            <p className="mt-1 text-sm">
-              Resolve{" "}
-              <span className="font-bold">{unresolvedCount}</span> remaining
-              amber/conflict item{unresolvedCount === 1 ? "" : "s"} above to
-              unlock clinician handoff export.
+            <p className="mt-2 text-[16px] leading-[1.35] tracking-[-0.025em] text-graphite">
+              Resolve {unresolvedCount} remaining amber/conflict item
+              {unresolvedCount === 1 ? "" : "s"} above to unlock clinician
+              handoff export.
             </p>
           </div>
           <button
             type="button"
             disabled
-            className="cursor-not-allowed rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white opacity-40"
+            className="cursor-not-allowed rounded-[100px] bg-periwinkle-mist px-8 py-4 text-[14px] uppercase tracking-[-0.02em] text-graphite"
           >
             Export Locked
           </button>
@@ -119,74 +103,68 @@ export function FhirQrHandoff({ packet }: FhirQrHandoffProps) {
   return (
     <section
       aria-label="Verified Clinical Handoff"
-      className="space-y-5 rounded-xl border-2 border-emerald-500 bg-white p-5 shadow-sm"
+      className="space-y-8 rounded-[40px] border border-off-black bg-parchment p-6 md:p-10 print:space-y-4 print:rounded-none print:border-0 print:bg-white print:p-0"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-ash pb-6 print:pb-3">
         <div>
-          <span className="inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-900">
+          <span className="inline-block rounded-full border border-off-black/30 bg-mint px-4 py-1 text-[12px] uppercase tracking-[-0.033em] text-off-black">
             VERIFIED & UNLOCKED
           </span>
-          <h2 className="mt-1 text-lg font-semibold text-slate-900">
-            3. ER Triage Card, HL7 FHIR R4 & Scannable QR Handoff
+          <h2 className="font-editorial mt-3 text-[32px] font-normal tracking-[-0.02em] text-off-black md:text-[40px] print:mt-2 print:text-[28px]">
+            ER Triage Card & Scannable QR Handoff
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-2 print:hidden">
+        <div className="flex flex-wrap gap-3 print:hidden">
           <button
             type="button"
             onClick={() => window.print()}
-            className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
+            className="rounded-[100px] bg-off-black px-7 py-3.5 text-[14px] uppercase tracking-[-0.02em] text-parchment transition-opacity hover:opacity-90"
           >
-            Print Triage Card
+            Download Triage Card PDF
           </button>
           <button
             type="button"
-            onClick={() => void handleCopyFhir()}
-            className="rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+            disabled={!qrDataUrl}
+            onClick={handleDownloadQrPng}
+            className="rounded-[100px] border border-off-black bg-transparent px-6 py-3.5 text-[14px] uppercase tracking-[-0.02em] text-off-black transition-colors hover:bg-off-black hover:text-parchment disabled:opacity-40"
           >
-            {copiedFhir ? "Copied FHIR JSON" : "Copy HL7 FHIR R4"}
-          </button>
-          <button
-            type="button"
-            onClick={handleDownloadFhir}
-            className="rounded-lg bg-emerald-700 px-3.5 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
-          >
-            Download FHIR .json
+            Download QR (.png)
           </button>
         </div>
       </div>
 
       {/* Triage Card + Offline QR */}
-      <div className="grid gap-5 md:grid-cols-[1fr_260px]">
-        <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+      <div className="grid gap-6 lg:grid-cols-[1fr_300px] print:grid-cols-[1fr_240px] print:gap-4">
+        <div className="space-y-4 rounded-[32px] border border-ash bg-parchment p-6 md:p-8 print:rounded-[20px] print:bg-white print:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ash pb-4 print:pb-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                Verified ER Triage Summary
+              <p className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
+                VERIFIED ER TRIAGE PACKET
               </p>
-              <p className="font-mono text-xs text-slate-600">
+              <p className="mt-1 text-[14px] text-graphite">
                 Packet {packet.packet_id} • Urgency: {packet.triage_urgency}
               </p>
             </div>
-            <span className="rounded bg-emerald-700 px-2 py-0.5 text-xs font-bold text-white">
+            <span className="rounded-full bg-off-black px-4 py-1 text-[12px] uppercase tracking-[-0.033em] text-parchment">
               HUMAN CONFIRMED
             </span>
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase text-slate-500">
-              Chief Complaint
+            <p className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
+              CHIEF COMPLAINT
             </p>
-            <p className="text-sm font-semibold text-slate-900">
+            <p className="font-editorial mt-1 text-[22px] font-normal tracking-[-0.02em] text-off-black print:text-[18px]">
               {packet.chief_complaint.summary}
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase text-slate-500">
-              Allergies ({packet.allergies.length})
+            <p className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
+              ALLERGIES ({packet.allergies.length})
             </p>
-            <p className="text-sm text-slate-800">
+            <p className="mt-1 text-[16px] text-off-black print:text-[14px]">
               {packet.allergies.length > 0
                 ? packet.allergies
                     .map((a) => `${a.substance} (${a.reaction})`)
@@ -196,16 +174,17 @@ export function FhirQrHandoff({ packet }: FhirQrHandoffProps) {
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase text-slate-500">
-              Medications ({packet.medications.length})
+            <p className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
+              MEDICATIONS ({packet.medications.length})
             </p>
-            <ul className="mt-1 space-y-1 text-sm text-slate-900">
+            <ul className="mt-2 space-y-2 text-[16px] text-off-black print:text-[13px]">
               {packet.medications.map((m) => (
                 <li key={m.id}>
-                  <span className="font-semibold">{m.generic_name}</span>{" "}
-                  ({m.dosage}
-                  {m.frequency ? `, ${m.frequency}` : ""}) —{" "}
-                  <span className="font-mono text-xs text-slate-600">
+                  <span className="font-medium">{m.generic_name}</span> (
+                  {m.dosage}
+                  {m.frequency ? `, ${m.frequency}` : ""} — Last:{" "}
+                  {m.last_taken}) —{" "}
+                  <span className="text-[14px] text-graphite print:text-[12px]">
                     {m.rxcui ? `RxCUI ${m.rxcui}` : "No RxCUI"}
                   </span>
                 </li>
@@ -214,14 +193,16 @@ export function FhirQrHandoff({ packet }: FhirQrHandoffProps) {
           </div>
 
           {packet.interaction_alerts.length > 0 && (
-            <div className="rounded-md border border-red-400 bg-red-50 p-2.5 text-xs text-red-950">
-              <p className="font-bold uppercase">Critical Alerts Carried Forward</p>
-              <ul className="mt-1 space-y-1">
+            <div className="rounded-[24px] border border-crimson bg-coral/25 p-4 text-[14px] text-off-black print:p-3 print:text-[12px]">
+              <p className="text-[12px] font-medium uppercase tracking-[-0.033em]">
+                CRITICAL ALERTS CARRIED FORWARD
+              </p>
+              <ul className="mt-2 space-y-1.5">
                 {packet.interaction_alerts.map((a, i) => (
                   <li key={i}>
-                    <strong>
+                    <span className="font-medium">
                       [{a.severity}] {a.pair.join(" + ")}:
-                    </strong>{" "}
+                    </span>{" "}
                     {a.mechanism}
                   </li>
                 ))}
@@ -230,44 +211,34 @@ export function FhirQrHandoff({ packet }: FhirQrHandoffProps) {
           )}
         </div>
 
-        {/* QR Card */}
-        <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-white p-4 text-center">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-700">
-            Offline Scannable ER QR
+        {/* Elevated Periwinkle QR Card */}
+        <div className="flex flex-col items-center justify-center rounded-[40px] bg-periwinkle-mist p-6 text-center print:rounded-[20px] print:border print:border-ash print:bg-parchment print:p-4">
+          <p className="text-[12px] uppercase tracking-[-0.033em] text-off-black">
+            OFFLINE SCANNABLE ER QR
           </p>
           {qrDataUrl ? (
             <img
               src={qrDataUrl}
               alt="TriageBridge Verified ER Handoff QR Code"
-              className="mt-2 h-48 w-48 rounded border border-slate-100"
+              className="mt-4 h-52 w-52 rounded-[20px] border border-ash bg-parchment p-2 print:h-44 print:w-44"
             />
           ) : (
-            <div className="mt-2 flex h-48 w-48 items-center justify-center rounded bg-slate-100 text-xs text-slate-500">
+            <div className="mt-4 flex h-52 w-52 items-center justify-center rounded-[20px] border border-ash bg-parchment text-[12px] uppercase text-smoke">
               Generating QR...
             </div>
           )}
-          <p className="mt-2 text-[11px] text-slate-500">
-            Minified JSON ({compactQrPayload.length} bytes) • Offline readable
+          <p className="mt-3 text-[12px] uppercase tracking-[-0.033em] text-graphite">
+            READABLE CLINICAL SUMMARY • {readableQrPayload.length} CHARS
           </p>
+          <button
+            type="button"
+            disabled={!qrDataUrl}
+            onClick={handleDownloadQrPng}
+            className="mt-4 rounded-[100px] border border-off-black bg-parchment px-5 py-2 text-[12px] uppercase tracking-[-0.033em] text-off-black transition-colors hover:bg-off-black hover:text-parchment disabled:opacity-40 print:hidden"
+          >
+            Save QR PNG
+          </button>
         </div>
-      </div>
-
-      {/* Collapsible FHIR R4 JSON */}
-      <div className="print:hidden">
-        <button
-          type="button"
-          onClick={() => setShowFhirJson((prev) => !prev)}
-          className="text-xs font-semibold text-blue-700 hover:underline"
-        >
-          {showFhirJson
-            ? "Hide HL7 FHIR R4 Bundle JSON"
-            : `Inspect HL7 FHIR R4 Bundle JSON (${fhirBundle?.entry.length ?? 0} resources)`}
-        </button>
-        {showFhirJson && fhirBundle && (
-          <pre className="mt-2 max-h-80 overflow-auto rounded-lg bg-slate-900 p-4 text-xs text-slate-100">
-            {JSON.stringify(fhirBundle, null, 2)}
-          </pre>
-        )}
       </div>
     </section>
   );

@@ -15,6 +15,14 @@
   - Implemented `src/components/FhirQrHandoff.tsx` (locked while unresolved items exist; unlocks printable ER Triage Card, copy/download HL7 FHIR R4 JSON, and `qrcode` data URL) and wired into `src/app/page.tsx`.
   - Added `tests/unit/fhirBuilder.test.ts`, `tests/fixtures/synthetic_30.json` (30 fixtures across 6 categories), and `tests/unit/benchmark30.test.ts`.
   - Added `README.md`, `LICENSE` (MIT), and `docs/manual-tests/mvp-demo-check.md`; synced `docs/specs/ui-design.md`.
+- **2026-12-07 (Monad `design.md` Redesign):**
+  - Restyled TriageBridge UI to match the Monad editorial tech-journal design system (`#f6f3f1` Parchment canvas, weight-400 `Newsreader` editorial serif headings + `JetBrains Mono` UI/body typography, `1px` `#cecac8` Ash hairline borders, `40px` card radii, `100px`/`9999px` pill geometry, Ink `#000000` announcement bar, Periwinkle Mist `#cfdaf5` elevated cards, single Lake Blue `#2b59d1` primary CTA, Mint/Gold/Coral/Crimson verification tiers, `PipelineDiagram`, and `FaqAccordion`).
+  - Synced `docs/specs/ui-design.md`.
+- **2026-12-08 (Print PDF Isolation & Human-Readable QR):**
+  - Isolated `@media print` / `print:hidden` across `src/app/page.tsx`, `src/app/globals.css`, and `src/components/FhirQrHandoff.tsx` so printing/saving as PDF outputs only the Verified ER Triage Card and QR Code (no intake, verification board, pipeline diagram, or FAQ).
+  - Switched QR payload to `buildReadableQrSummary(packet)` (plain-text clinical summary without raw JSON) with Product Owner approval, and added direct **Download QR (.png)** / **Save QR PNG** download controls.
+  - Removed raw FHIR JSON copy/download/viewer buttons from `FhirQrHandoff.tsx` for clinician simplicity (`fhirBuilder.ts` remains intact and unit-tested) and moved `PipelineDiagram` directly after the Hero in `src/app/page.tsx`.
+  - Updated `tests/unit/fhirBuilder.test.ts`, `AGENTS.md`, `docs/specs/data-and-schemas.md`, and `docs/specs/ui-design.md`.
   - **Observed verification:**
     - `npm run typecheck`: passed (`exit 0`).
     - `npm test`: `7` test files, `23` tests passed (including 30-fixture deterministic benchmark: `100%` critical recall, `0%` false-confidence rate, `100%` FHIR validity).

@@ -260,3 +260,53 @@ export function buildCompactQrPayload(packet: TriagePacket): string {
 
   return JSON.stringify(payload);
 }
+
+/**
+ * Formats a clean, offline-scannable human-readable ER Triage Card text for QR codes
+ * so any standard smartphone camera displays a readable clinical handoff summary.
+ */
+export function buildReadableQrSummary(packet: TriagePacket): string {
+  const lines: string[] = [
+    `TRIAGEBRIDGE ER PACKET (${packet.packet_id})`,
+    `URGENCY: ${packet.triage_urgency}`,
+    `COMPLAINT: ${packet.chief_complaint.summary.slice(0, 160)}`,
+    "",
+  ];
+
+  if (packet.allergies.length > 0) {
+    lines.push("ALLERGIES:");
+    for (const a of packet.allergies) {
+      lines.push(`- ${a.substance} (${a.reaction || "Not specified"})`);
+    }
+  } else {
+    lines.push("ALLERGIES: None reported");
+  }
+
+  if (packet.interaction_alerts.length > 0) {
+    lines.push("");
+    lines.push("CRITICAL ALERTS:");
+    for (const alert of packet.interaction_alerts) {
+      const mech =
+        alert.mechanism.length > 110
+          ? `${alert.mechanism.slice(0, 107)}...`
+          : alert.mechanism;
+      lines.push(`- [${alert.severity}] ${alert.pair.join(" + ")}: ${mech}`);
+    }
+  }
+
+  lines.push("");
+  lines.push("MEDICATIONS:");
+  if (packet.medications.length === 0) {
+    lines.push("- None listed");
+  } else {
+    for (const m of packet.medications) {
+      const freq = m.frequency ?? "Unconfirmed frequency";
+      const rxcui = m.rxcui ? `RxCUI:${m.rxcui}` : "No RxCUI";
+      lines.push(
+        `- ${m.generic_name} | ${m.dosage} | ${freq} | Last: ${m.last_taken} | ${rxcui}`
+      );
+    }
+  }
+
+  return lines.join("\n");
+}

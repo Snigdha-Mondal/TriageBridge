@@ -30,3 +30,6 @@ $$\text{effective\_confidence} = \text{gemini\_confidence} - (0.20 \times \mathb
   - `AllergyIntolerance` (one per allergy)
   - `DetectedIssue` (one per `interaction_alerts` entry)
 - Zero `undefined` required FHIR fields; validated by unit tests.
+
+## 5. Offline QR Summary (`buildReadableQrSummary`)
+- Encodes a clean, plain-text human-readable clinical summary (`TRIAGEBRIDGE ER PACKET`, `URGENCY`, `COMPLAINT`, `ALLERGIES`, `CRITICAL ALERTS`, `MEDICATIONS` with dosage/frequency/last-taken/RxCUI) so any smartphone camera displays a readable handoff summary offline without raw JSON syntax.

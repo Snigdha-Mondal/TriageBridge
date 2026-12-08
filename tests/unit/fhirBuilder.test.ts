@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import QRCode from "qrcode";
-import { buildCompactQrPayload, buildFhirBundle } from "@/lib/fhirBuilder";
+import {
+  buildCompactQrPayload,
+  buildFhirBundle,
+  buildReadableQrSummary,
+} from "@/lib/fhirBuilder";
 import type { TriagePacket } from "@/lib/schemas";
 
 function assertNoUndefinedFields(obj: unknown, path = "root"): void {
@@ -105,5 +109,19 @@ describe("HL7 FHIR R4 Bundle & QR builder", () => {
 
     const svg = await QRCode.toString(qrJson, { type: "svg" });
     expect(svg).toContain("<svg");
+  });
+
+  it("builds human-readable ER triage summary text for QR codes without raw JSON", async () => {
+    const text = buildReadableQrSummary(SAMPLE_VERIFIED_PACKET);
+    expect(text).toContain("TRIAGEBRIDGE ER PACKET (tb_fhir_001)");
+    expect(text).toContain("URGENCY: CRITICAL");
+    expect(text).toContain("ALLERGIES:\n- Penicillin (Hives)");
+    expect(text).toContain("[CRITICAL] Warfarin + Ibuprofen:");
+    expect(text).toContain("Warfarin | 5 mg | Once daily at bedtime | Last: Last night | RxCUI:11289");
+    expect(text).not.toContain("{");
+    expect(text).not.toContain("}");
+
+    const qrSvg = await QRCode.toString(text, { type: "svg" });
+    expect(qrSvg).toContain("<svg");
   });
 });

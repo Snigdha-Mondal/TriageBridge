@@ -40,7 +40,10 @@ const MAX_AUDIO_SEC = 60;
 
 async function resizeImageToDataUrl(
   file: File
-): Promise<{ mime_type: "image/jpeg" | "image/png" | "image/webp"; base64_data: string }> {
+): Promise<{
+  mime_type: "image/jpeg" | "image/png" | "image/webp";
+  base64_data: string;
+}> {
   const allowedMime: "image/jpeg" | "image/png" | "image/webp" =
     file.type === "image/png"
       ? "image/png"
@@ -241,253 +244,311 @@ export function IntakeDropzone({
     images.length > 0 || Boolean(audio) || textNotes.trim().length > 0;
 
   return (
-    <section
-      aria-label="Multimodal Intake"
-      className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-        <div>
-          <h2 className="text-lg font-semibold text-slate-900">
-            1. Messy Multimodal Intake
-          </h2>
-          <p className="text-sm text-slate-600">
-            Upload up to 6 pill-bottle/paper photos, record a 60s voice memo, or
-            load a 1-click synthetic Crisis Kit.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={onClearSession}
-          className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
-        >
-          Clear Session
-        </button>
-      </div>
-
-      {/* 1-Click Sample Crisis Kits */}
-      <div className="mt-4 rounded-lg border border-blue-200 bg-blue-50/70 p-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wide text-blue-900">
-            1-Click Offline Sample Crisis Kits (Zero PHI)
-          </span>
-          {activeKitTitle && (
-            <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800">
-              Loaded: {activeKitTitle}
-            </span>
-          )}
-        </div>
-        <div className="mt-2.5 flex flex-wrap gap-2.5">
-          <button
-            type="button"
-            disabled={isLoadingKit !== null || isAnalyzing}
-            onClick={() => onLoadSampleKit("elderly_fall")}
-            className="rounded-lg bg-blue-700 px-3.5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-800 disabled:opacity-50"
-          >
-            {isLoadingKit === "elderly_fall"
-              ? "Loading Kit..."
-              : "Load Crisis Kit: Elderly Fall"}
-          </button>
-          <button
-            type="button"
-            disabled={isLoadingKit !== null || isAnalyzing}
-            onClick={() => onLoadSampleKit("pediatric_fever")}
-            className="rounded-lg bg-teal-700 px-3.5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-teal-800 disabled:opacity-50"
-          >
-            {isLoadingKit === "pediatric_fever"
-              ? "Loading Kit..."
-              : "Load Crisis Kit: Pediatric Fever"}
-          </button>
-        </div>
-      </div>
-
-      {/* Photo Dropzone */}
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
+    <section id="intake" aria-label="Multimodal Intake" className="space-y-6">
+      {/* Elevated Feature Card (Periwinkle Mist) — Sample Crisis Kits */}
+      <div className="relative overflow-hidden rounded-[40px] bg-periwinkle-mist p-6 md:p-10">
+        {/* Decorative gradient illustration on right side per design.md */}
         <div
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            e.preventDefault();
-            void handleImageFiles(e.dataTransfer.files);
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-12 -top-12 h-72 w-72 rounded-full opacity-75 blur-[48px]"
+          style={{
+            background:
+              "linear-gradient(135deg, #ff9473 0%, #a0b5eb 55%, #a7fccd 100%)",
           }}
-          className="rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-center"
-        >
-          <p className="text-sm font-medium text-slate-800">
-            Pill Bottles, Discharge Papers & Notes ({images.length}/{MAX_IMAGES})
-          </p>
-          <p className="mt-1 text-xs text-slate-500">
-            Drag & drop JPEG/PNG/WEBP (auto-resized to 1600px max)
-          </p>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            multiple
-            className="hidden"
-            onChange={(e) => void handleImageFiles(e.target.files)}
-          />
+        />
+        <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div className="max-w-2xl">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="rounded-full border border-off-black/30 bg-parchment/80 px-3.5 py-1 text-[12px] uppercase tracking-[-0.033em] text-off-black">
+                ZERO-PHI DEMO FIXTURES
+              </span>
+              {activeKitTitle && (
+                <span className="rounded-full border border-off-black bg-off-black px-3.5 py-1 text-[12px] uppercase tracking-[-0.033em] text-parchment">
+                  LOADED: {activeKitTitle}
+                </span>
+              )}
+            </div>
+            <h3 className="font-editorial mt-4 text-[24px] font-normal tracking-[-0.02em] text-off-black md:text-[32px]">
+              1-Click Offline Sample Crisis Kits
+            </h3>
+            <p className="mt-2 text-[16px] leading-[1.35] tracking-[-0.025em] text-graphite">
+              Load synthetic pill-bottle labels, smudged prescriptions, and
+              caregiver sticky notes to test deterministic safety gating without
+              a microphone.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              disabled={isLoadingKit !== null || isAnalyzing}
+              onClick={() => onLoadSampleKit("elderly_fall")}
+              className="rounded-[100px] bg-off-black px-7 py-3.5 text-[14px] uppercase tracking-[-0.02em] text-parchment transition-opacity hover:opacity-90 disabled:opacity-50"
+            >
+              {isLoadingKit === "elderly_fall"
+                ? "Loading Kit..."
+                : "Load Crisis Kit: Elderly Fall"}
+            </button>
+            <button
+              type="button"
+              disabled={isLoadingKit !== null || isAnalyzing}
+              onClick={() => onLoadSampleKit("pediatric_fever")}
+              className="rounded-[100px] border border-off-black bg-transparent px-7 py-3.5 text-[14px] uppercase tracking-[-0.02em] text-off-black transition-colors hover:bg-off-black hover:text-parchment disabled:opacity-50"
+            >
+              {isLoadingKit === "pediatric_fever"
+                ? "Loading Kit..."
+                : "Load Crisis Kit: Pediatric Fever"}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Intake Card on Parchment */}
+      <div className="rounded-[40px] border border-ash bg-parchment p-6 md:p-10">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-ash pb-6">
+          <div>
+            <span className="inline-flex items-center gap-2 text-[12px] uppercase tracking-[-0.033em] text-smoke">
+              <span>[01]</span>
+              <span>STEP ONE • INTAKE WORKSPACE</span>
+            </span>
+            <h2 className="font-editorial mt-2 text-[32px] font-normal tracking-[-0.02em] text-off-black md:text-[40px]">
+              Messy Multimodal Intake
+            </h2>
+            <p className="mt-2 max-w-2xl text-[16px] leading-[1.35] tracking-[-0.025em] text-graphite">
+              Attach up to 6 photos (resized client-side to 1600px), record a
+              voice memo up to 60s, or enter caregiver notes.
+            </p>
+          </div>
           <button
             type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="mt-3 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
+            onClick={onClearSession}
+            className="rounded-[100px] border border-off-black bg-transparent px-6 py-3 text-[14px] uppercase tracking-[-0.02em] text-off-black transition-colors hover:bg-off-black hover:text-parchment"
           >
-            Add Photos / Camera
+            Clear Session
           </button>
-
-          {images.length > 0 && (
-            <div className="mt-3 grid grid-cols-3 gap-2 text-left">
-              {images.map((img, idx) => (
-                <div
-                  key={img.id}
-                  className="relative overflow-hidden rounded-md border border-slate-200 bg-white"
-                >
-                  <img
-                    src={img.base64_data}
-                    alt={img.label}
-                    className="h-20 w-full object-cover"
-                  />
-                  <div className="flex items-center justify-between px-1.5 py-1 text-[11px] text-slate-700">
-                    <span className="truncate font-medium">{img.id}</span>
-                    <button
-                      type="button"
-                      aria-label={`Remove ${img.id}`}
-                      onClick={() =>
-                        onImagesChange(
-                          images
-                            .filter((_, i) => i !== idx)
-                            .map((item, i) => ({ ...item, id: `img_${i + 1}` }))
-                        )
-                      }
-                      className="text-red-600 hover:text-red-800"
-                    >
-                      ✕
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
 
-        {/* Voice Memo & Language */}
-        <div className="flex flex-col justify-between rounded-lg border border-slate-200 bg-slate-50 p-4">
-          <div>
-            <p className="text-sm font-medium text-slate-800">
-              Multilingual Voice Memo (Max 60s)
-            </p>
-            <div className="mt-2.5 flex flex-wrap items-center gap-2">
-              {!isRecording ? (
-                <button
-                  type="button"
-                  onClick={() => void startRecording()}
-                  className="rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-800"
-                >
-                  Record Voice Memo
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={stopRecording}
-                  className="rounded-lg bg-red-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-700"
-                >
-                  Stop Recording ({recordingSec}s / 60s)
-                </button>
-              )}
-
-              <input
-                ref={audioInputRef}
-                type="file"
-                accept="audio/wav,audio/mpeg,audio/mp3,audio/webm"
-                className="hidden"
-                onChange={(e) => void handleAudioFile(e.target.files)}
-              />
-              <button
-                type="button"
-                onClick={() => audioInputRef.current?.click()}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
-              >
-                Upload Audio
-              </button>
+        {/* Photo + Audio Grid */}
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {/* Photo Dropzone */}
+          <div
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              void handleImageFiles(e.dataTransfer.files);
+            }}
+            className="flex flex-col justify-between rounded-[40px] border border-ash bg-parchment p-6 md:p-8"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
+                  IMAGES ({images.length}/{MAX_IMAGES})
+                </span>
+                <span className="rounded-full border border-ash px-3 py-0.5 text-[12px] uppercase tracking-[-0.033em] text-graphite">
+                  JPEG / PNG / WEBP
+                </span>
+              </div>
+              <h3 className="font-editorial mt-3 text-[24px] font-normal tracking-[-0.02em] text-off-black">
+                Pill Bottles & Papers
+              </h3>
+              <p className="mt-2 text-[14px] leading-[1.35] tracking-[-0.02em] text-graphite">
+                Drag & drop crooked labels, discharge summaries, or sticky
+                notes. Downscaled in browser before transmission.
+              </p>
             </div>
 
-            {audio && (
-              <div className="mt-3 flex items-center justify-between rounded-md border border-slate-200 bg-white px-2.5 py-1.5">
-                <audio controls src={audio.base64_data} className="h-8 max-w-[220px]" />
-                <button
-                  type="button"
-                  onClick={() => onAudioChange(null)}
-                  className="text-xs font-medium text-red-600 hover:underline"
-                >
-                  Remove
-                </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              className="hidden"
+              onChange={(e) => void handleImageFiles(e.target.files)}
+            />
+
+            {images.length > 0 && (
+              <div className="mt-5 grid grid-cols-3 gap-3">
+                {images.map((img, idx) => (
+                  <div
+                    key={img.id}
+                    className="overflow-hidden rounded-[20px] border border-ash bg-parchment"
+                  >
+                    <img
+                      src={img.base64_data}
+                      alt={img.label}
+                      className="h-20 w-full object-cover"
+                    />
+                    <div className="flex items-center justify-between border-t border-ash px-2.5 py-1.5 text-[12px] uppercase text-off-black">
+                      <span className="truncate">{img.id}</span>
+                      <button
+                        type="button"
+                        aria-label={`Remove ${img.id}`}
+                        onClick={() =>
+                          onImagesChange(
+                            images
+                              .filter((_, i) => i !== idx)
+                              .map((item, i) => ({
+                                ...item,
+                                id: `img_${i + 1}`,
+                              }))
+                          )
+                        }
+                        className="text-graphite hover:text-off-black"
+                      >
+                        ×
+                      </button>
+                    </div>
+                  </div>
+                ))}
               </div>
             )}
+
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="rounded-[100px] border border-off-black bg-transparent px-6 py-3 text-[14px] uppercase tracking-[-0.02em] text-off-black transition-colors hover:bg-off-black hover:text-parchment"
+              >
+                Add Photos / Camera →
+              </button>
+            </div>
           </div>
 
-          <div className="mt-3">
-            <label
-              htmlFor="output-language"
-              className="block text-xs font-medium text-slate-700"
-            >
-              Output Triage Language
-            </label>
-            <select
-              id="output-language"
-              value={language}
-              onChange={(e) => onLanguageChange(e.target.value)}
-              className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-800"
-            >
-              <option value="en">English (en)</option>
-              <option value="es">Spanish (es)</option>
-              <option value="hi">Hindi (hi)</option>
-              <option value="fr">French (fr)</option>
-            </select>
+          {/* Voice Memo & Language */}
+          <div className="flex flex-col justify-between rounded-[40px] border border-ash bg-parchment p-6 md:p-8">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[12px] uppercase tracking-[-0.033em] text-smoke">
+                  AUDIO MEMO (MAX 60S)
+                </span>
+                <span className="rounded-full border border-ash px-3 py-0.5 text-[12px] uppercase tracking-[-0.033em] text-graphite">
+                  MULTILINGUAL
+                </span>
+              </div>
+              <h3 className="font-editorial mt-3 text-[24px] font-normal tracking-[-0.02em] text-off-black">
+                Voice Context & Language
+              </h3>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                {!isRecording ? (
+                  <button
+                    type="button"
+                    onClick={() => void startRecording()}
+                    className="rounded-[100px] bg-off-black px-6 py-3 text-[14px] uppercase tracking-[-0.02em] text-parchment transition-opacity hover:opacity-90"
+                  >
+                    Record Voice Memo
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={stopRecording}
+                    className="rounded-[100px] bg-crimson px-6 py-3 text-[14px] uppercase tracking-[-0.02em] text-parchment"
+                  >
+                    Stop Recording ({recordingSec}s / 60s)
+                  </button>
+                )}
+
+                <input
+                  ref={audioInputRef}
+                  type="file"
+                  accept="audio/wav,audio/mpeg,audio/mp3,audio/webm"
+                  className="hidden"
+                  onChange={(e) => void handleAudioFile(e.target.files)}
+                />
+                <button
+                  type="button"
+                  onClick={() => audioInputRef.current?.click()}
+                  className="rounded-[100px] border border-off-black bg-transparent px-6 py-3 text-[14px] uppercase tracking-[-0.02em] text-off-black transition-colors hover:bg-off-black hover:text-parchment"
+                >
+                  Upload Audio
+                </button>
+              </div>
+
+              {audio && (
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-full border border-ash bg-parchment px-4 py-2">
+                  <audio
+                    controls
+                    src={audio.base64_data}
+                    className="h-8 max-w-[220px]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => onAudioChange(null)}
+                    className="text-[12px] uppercase tracking-[-0.033em] text-off-black underline"
+                  >
+                    Remove
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="mt-6">
+              <label
+                htmlFor="output-language"
+                className="block text-[12px] uppercase tracking-[-0.033em] text-smoke"
+              >
+                Output Triage Language
+              </label>
+              <select
+                id="output-language"
+                value={language}
+                onChange={(e) => onLanguageChange(e.target.value)}
+                className="mt-2 w-full rounded-full border border-ash bg-parchment px-5 py-3 text-[14px] text-off-black focus:border-off-black focus:outline-none"
+              >
+                <option value="en">English (en)</option>
+                <option value="es">Spanish (es)</option>
+                <option value="hi">Hindi (hi)</option>
+                <option value="fr">French (fr)</option>
+              </select>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Caregiver Notes */}
-      <div className="mt-4">
-        <label
-          htmlFor="caregiver-notes"
-          className="block text-sm font-medium text-slate-800"
-        >
-          Caregiver / Paramedic Context Notes
-        </label>
-        <textarea
-          id="caregiver-notes"
-          rows={3}
-          value={textNotes}
-          onChange={(e) => onTextNotesChange(e.target.value)}
-          placeholder="e.g., Patient feels dizzy since 6 PM; stopped the blue pill on Tuesday..."
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
-        />
-      </div>
-
-      {(localError || errorMessage) && (
-        <div
-          role="alert"
-          className="mt-3 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800"
-        >
-          {localError ?? errorMessage}
+        {/* Caregiver Notes */}
+        <div className="mt-6">
+          <label
+            htmlFor="caregiver-notes"
+            className="block text-[12px] uppercase tracking-[-0.033em] text-smoke"
+          >
+            Caregiver / Paramedic Context Notes
+          </label>
+          <textarea
+            id="caregiver-notes"
+            rows={3}
+            value={textNotes}
+            onChange={(e) => onTextNotesChange(e.target.value)}
+            placeholder="e.g., Patient feels dizzy since 6 PM; stopped the blue pill on Tuesday..."
+            className="mt-2 w-full rounded-[24px] border border-ash bg-parchment px-5 py-4 text-[16px] leading-[1.35] tracking-[-0.025em] text-off-black placeholder:text-smoke focus:border-off-black focus:outline-none"
+          />
         </div>
-      )}
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-slate-500">
-          Prototype triage handoff assistant. Do not upload government IDs/SSNs;
-          all session data lives strictly in volatile browser memory.
-        </p>
-        <button
-          type="button"
-          disabled={!hasAnyInput || isAnalyzing}
-          onClick={onSubmitLive}
-          className="rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {isAnalyzing
-            ? "Analyzing with Gemini + RxNav..."
-            : activeKitTitle
-              ? "Re-run Live Gemini Extraction"
-              : "Analyze & Verify Intake"}
-        </button>
+        {(localError || errorMessage) && (
+          <div
+            role="alert"
+            className="mt-4 rounded-[24px] border border-crimson bg-coral/25 px-5 py-3.5 text-[14px] text-off-black"
+          >
+            {localError ?? errorMessage}
+          </div>
+        )}
+
+        {/* Single Primary Lake Blue CTA */}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-ash pt-6">
+          <p className="max-w-xl text-[12px] uppercase leading-[1.4] tracking-[-0.033em] text-smoke">
+            PROTOTYPE TRIAGE ASSISTANT • DO NOT UPLOAD GOVERNMENT IDS OR REAL
+            PHI • ALL DATA LIVES STRICTLY IN VOLATILE BROWSER MEMORY
+          </p>
+          <button
+            type="button"
+            disabled={!hasAnyInput || isAnalyzing}
+            onClick={onSubmitLive}
+            className="rounded-[100px] bg-lake-blue px-8 py-4 text-[14px] uppercase tracking-[-0.02em] text-parchment transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:bg-periwinkle-mist disabled:text-graphite"
+          >
+            {isAnalyzing
+              ? "Analyzing with Gemini + RxNav ▸"
+              : activeKitTitle
+                ? "Re-run Live Gemini Extraction ▸"
+                : "Analyze & Verify Intake ▸"}
+          </button>
+        </div>
       </div>
     </section>
   );

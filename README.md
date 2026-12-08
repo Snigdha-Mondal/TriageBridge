@@ -14,7 +14,7 @@
 - **Clinical Interoperability:** Generates standard HL7 FHIR R4 `Bundle` JSON (`Patient`, `Condition`, `AllergyIntolerance`, `MedicationStatement`, `DetectedIssue`) and an offline-scannable QR code once human sign-off is complete.
 - **Ephemeral Zero-PHI Architecture:** No database, no `localStorage` PHI, no third-party telemetry, and anonymized request-ID/latency-only server logs.
 
-  **Hence, the output is a structured document containing details about patient's medications and allergies which saves medical workers precious time**
+  **Hence, the output is a structured document containing details about patient's medications and allergies which saves medical workers precious time.**
 
 ## Chosen Vertical
 **Emergency Healthcare & Clinical Triage (Medication Reconciliation)** — specifically bridging chaotic, high-stress emergency department (ED) intake for caregivers, ER triage nurses, and paramedics/community health workers. Families often arrive with a bag of pill bottles, crumpled discharge summaries, handwritten notes, and panicked multilingual explanations, while hospital intake desks require structured, interaction-checked records in minutes.
